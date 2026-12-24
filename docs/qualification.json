@@ -1,6 +1,6 @@
 {
   "procedure": "EIL-FUNCTIONAL-INTEGRITY-001",
-  "at": "2026-12-24T21:35:11.028Z",
+  "at": "2026-12-24T23:19:02.049Z",
   "rows": [
     {
       "id": "recognition",
@@ -92,12 +92,12 @@
       "dependency": "Adapter binds the provisioned application",
       "remaining": "Full VoiceForge mobile parity",
       "digests": [
-        "e3015991faf5f5c8260a4c3e5730d2aed9f4357b5f0cb0c2257bbce0ac4002f2",
+        "c8e59219b795ae7031403904da6df2e5d8f75552e6dceea35dff197c63ceaa52",
         "46035643b9d6a8e02c9e4cc7a4d160aba11e649dbfb247392e9ca6bc8b20fd3a",
         "ac036874fca36da27454dc6d3298d685879f4652f968cd2a002b2ebebc9e84d9",
         "97419a67224aa06f66270d15898ae3c3a6a05adf6f0e528a60c3ca5f86e8bb80",
         "d4aca1ff890388df728863ee35fd6a47dd4a9a7c62647e2ae288bf908c4f11c8",
-        "c6683dc4757fc986a0953f2a9c6aa07614e1fce2100196e045e9eed6d6148101",
+        "d7ca9a77c60bbadca4c78b227caaedd4fe1bd52bcd18214a6f61889b14fa8b9f",
         "b86881bc99165f6054e6dce0fee9c513321ce2d521e38c30d2bcdc1c03bf4af8"
       ]
     },
@@ -122,8 +122,8 @@
       "digests": [
         "681d0dbe5ae926d369cecdb68618727fbb6da10710dc3616ed684077d945e075",
         "04f7ab21ce13608f180c3b8ab4deaedc629f68a4a35ea4055ab9497ce190bbc0",
-        "6adf3ccc8fb9d9c42bad9d619121d4a204b1d70bbf7204ef6b4a407aed942082",
-        "7ee07c7e4226e85178d4252940196c83743b62b4b8eedd0a8f12be90ab399493"
+        "215eca8c95aba5db7f99fcc7d6bcfd7dcf3f213ccb6e99c528cfe1c0aaeeb8c4",
+        "f0d9c3c5e438acfb7b1ac99f30678c621745dc7158c661550915927a3c37748a"
       ]
     },
     {
@@ -185,7 +185,7 @@
   "receipts": {
     "fixedReader": {
       "passed": true,
-      "sha256": "3f802efb5ad1c4bb5375086a4a2da90da0981273890d1b80c215d26ae48aeb32",
+      "sha256": "eb42e1eb52ee9319b3eb7066ec82a89a4e4e33c8ebde6c211bc84d90f3657a62",
       "markers": [
         "SUBSTITUTED reader",
         "AssertionError [ERR_ASSERTION]: independent order was not read"
@@ -193,17 +193,19 @@
     },
     "standalone": {
       "passed": true,
-      "sha256": "219517ee711e5d7726aa4649c4669a4fa0b30467f2deeaef342a247d7dd37bac",
+      "sha256": "d079dc88c8b2c0988e57c2d7b51f72dcf23a4f8d0e3912aa22fefc66097d0e1b",
       "markers": [
         "PASS standalone raster-only PDF"
       ]
     },
     "private": {
       "passed": true,
-      "sha256": "6b36188988ee6c5f6cc7258e021a81440fa72badfd8e66aba93a371b69503b97",
+      "sha256": "7b596f5ed77e6d94d7499684d7f83e8ac074c6697bd0e54e477202abd370d54d",
       "markers": [
         "PASS unauthenticated private landing",
         "PASS required key before WebAuthn",
+        "PASS Lex 4i authenticated",
+        "PASS independent private re-upload",
         "PASS two authenticated editors",
         "PASS private OCR",
         "PASS different document checks",
@@ -213,7 +215,7 @@
     },
     "sandbox": {
       "passed": true,
-      "sha256": "c69d85b187a2d8f2da705c56884f05cbeaad11e71190b0592b5c96d8b8d2f5e7",
+      "sha256": "6edbf0f895c8a3848763bc125fe540fa464b52d6af1b368451023c9015147a38",
       "markers": [
         "PASS raster PDF pages",
         "PASS copied wrong contract price held",
@@ -222,7 +224,7 @@
     },
     "claims": {
       "passed": true,
-      "sha256": "48d2c5c09c8818d1329d5e351cf4baad057bea246c5c5e2bba945b364adb7413",
+      "sha256": "1fcc282c78b91cc42e06294b607cef53ab78a592d3e6d4d90483b10dc53082c7",
       "markers": [
         "# fail 0",
         "Independent price Conflict"
@@ -230,7 +232,7 @@
     },
     "gateway": {
       "passed": true,
-      "sha256": "d94e4532989c42961b3d7b81086032d8679d5c95dfa26cae7429806a9d864ce1",
+      "sha256": "3de185f48b001f4964c6d68a8dfd97af0f2903075748455b5de544c925353290",
       "markers": [
         "# fail 0"
       ]
@@ -244,14 +246,14 @@
     },
     "navigation": {
       "passed": true,
-      "sha256": "64da582ebcc614288eb0e8a5447063b26ae0e3bf56429cdc916dce6922b1fa15",
+      "sha256": "54ed147ca15c82f9f372893145c8977ed208a7a48a0cb53b3fe5abdad33d78a5",
       "markers": [
         "PASS isolated navigation"
       ]
     },
     "ledger": {
       "passed": true,
-      "sha256": "21ec595ec1453de31e701649563280f64a371ad3b084c6e57c6b3ff0862fb3c8",
+      "sha256": "7c145a4a8cfd01c60199e6bd0a120647b02bd9dac742063b2afad7096a9bd829",
       "markers": [
         "# fail 0",
         "check:functional-integrity"
@@ -269,13 +271,5 @@
     "physical-device",
     "production-security",
     "enterprise-scale"
-  ],
-  "version": "0.1.0-rc.2",
-  "claims": "0.5.0",
-  "ledger": "1.2.0",
-  "negativeControls": [
-    "copied reader rejected",
-    "misassigned owner rejected",
-    "fixed-output reader rejected"
   ]
 }

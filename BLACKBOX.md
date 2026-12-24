@@ -1,5 +1,9 @@
 # BLACKBOX · v0.1.0-rc.2 · 24 December 2026
 
+## v0.1.0-rc.4
+
+[Fresh acceptance](docs/qualification.json) covers disabled navigation at 390 and 1440 px, no destination, input or external request, as well as authenticated Lex upload, device withdrawal and both existing adapters. Earlier navigation receipts refer to superseded builds.
+
 ## v0.1.0-rc.3
 
 [Fresh EIL receipt](docs/lex-qualification.json). Virtual passkeys and synthetic documents. Two legal reviewers, independent note editors, source checks, real private OCR re-upload, stale rejection and access withdrawal. Nine Gateway unit tests and existing ClaimsForge and VoiceForge bridge checks passed. No physical, production or organization-scale acceptance.

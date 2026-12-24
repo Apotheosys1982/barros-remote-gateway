@@ -1,5 +1,9 @@
 # BARROS-GATEWAY-002 · December 24, 2026
 
+## v0.1.0-rc.4
+
+Owner suspended all public workspace handoffs. Removed the pin, input and link from the shared component. A native disabled button remains visible. Replayed expired-style bookmarks in two viewports. Private enrollment and access remain independent.
+
 ## Lex 4i registration
 
 The existing request limit excluded a normal scanned exhibit. A separately bounded, authenticated intake endpoint limits the transport to one declared operation. A missing package notice path blocked the build. Corrected the filename, rebuilt both bundles and exercised an independent upload. See [qualification](docs/lex-qualification.json).

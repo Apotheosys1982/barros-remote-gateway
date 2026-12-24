@@ -3,8 +3,6 @@ import { build } from "vite";
 import { Resvg } from "@resvg/resvg-js";
 import fs from "node:fs";
 import { resolve } from "node:path";
-const pin = process.env.WORKSPACE_SHA256 || "";
-if (pin && !/^[a-f0-9]{64}$/.test(pin)) throw Error("Invalid workspace pin");
 const url = "https://barros-remote-gateway.netlify.app";
 for (const demo of [false, true]) {
   const dir = demo ? "demo" : "dist";
@@ -129,10 +127,7 @@ for (const demo of [false, true]) {
       .readFileSync(path, "utf8")
       .replace(
         "</head>",
-        '<meta name="workspace-pin" content="' +
-          pin +
-          '">' +
-          '<meta property="og:title" content="BARROS Remote Gateway"><meta property="og:description" content="Explore a simulated installation with sample data."><meta property="og:type" content="website"><meta property="og:url" content="' +
+        '<meta property="og:title" content="BARROS Remote Gateway"><meta property="og:description" content="Explore a simulated installation with sample data."><meta property="og:type" content="website"><meta property="og:url" content="' +
           url +
           '/"><meta property="og:image" content="' +
           url +

@@ -1,6 +1,6 @@
 {
   "procedure": "EIL-FUNCTIONAL-INTEGRITY-001",
-  "at": "2026-12-24T23:13:18.635Z",
+  "at": "2026-12-24T23:19:02.049Z",
   "rows": [
     {
       "id": "recognition",
@@ -122,8 +122,8 @@
       "digests": [
         "681d0dbe5ae926d369cecdb68618727fbb6da10710dc3616ed684077d945e075",
         "04f7ab21ce13608f180c3b8ab4deaedc629f68a4a35ea4055ab9497ce190bbc0",
-        "6adf3ccc8fb9d9c42bad9d619121d4a204b1d70bbf7204ef6b4a407aed942082",
-        "fe330d3d4461c1d21f7a929ec73dfb25e4f44ccf48f4a332d56d55859c300137"
+        "215eca8c95aba5db7f99fcc7d6bcfd7dcf3f213ccb6e99c528cfe1c0aaeeb8c4",
+        "f0d9c3c5e438acfb7b1ac99f30678c621745dc7158c661550915927a3c37748a"
       ]
     },
     {
@@ -193,14 +193,14 @@
     },
     "standalone": {
       "passed": true,
-      "sha256": "9b773f85b19c2107062b6b17e22dd454fb8cdbdef099663cb69ab75e17685cb1",
+      "sha256": "d079dc88c8b2c0988e57c2d7b51f72dcf23a4f8d0e3912aa22fefc66097d0e1b",
       "markers": [
         "PASS standalone raster-only PDF"
       ]
     },
     "private": {
       "passed": true,
-      "sha256": "931767ef247d17e2f955bbcfdb538a57b00c5141536baa56df52acbcae9f0b02",
+      "sha256": "7b596f5ed77e6d94d7499684d7f83e8ac074c6697bd0e54e477202abd370d54d",
       "markers": [
         "PASS unauthenticated private landing",
         "PASS required key before WebAuthn",
@@ -215,7 +215,7 @@
     },
     "sandbox": {
       "passed": true,
-      "sha256": "0eba802304f3d5181b3357744da4262bce89c4c7b615d8f36eb3aa7f9c373f76",
+      "sha256": "6edbf0f895c8a3848763bc125fe540fa464b52d6af1b368451023c9015147a38",
       "markers": [
         "PASS raster PDF pages",
         "PASS copied wrong contract price held",
@@ -224,7 +224,7 @@
     },
     "claims": {
       "passed": true,
-      "sha256": "b00cd265a4d7e92dfc125229f62e5f09f4024b5fd38aa6ded43ceecafee882c7",
+      "sha256": "1fcc282c78b91cc42e06294b607cef53ab78a592d3e6d4d90483b10dc53082c7",
       "markers": [
         "# fail 0",
         "Independent price Conflict"
@@ -232,7 +232,7 @@
     },
     "gateway": {
       "passed": true,
-      "sha256": "7f021529ac36ff938d7e145f0dd59424b3161f8c2b9895e160f20f43b039de39",
+      "sha256": "3de185f48b001f4964c6d68a8dfd97af0f2903075748455b5de544c925353290",
       "markers": [
         "# fail 0"
       ]
@@ -246,14 +246,14 @@
     },
     "navigation": {
       "passed": true,
-      "sha256": "64da582ebcc614288eb0e8a5447063b26ae0e3bf56429cdc916dce6922b1fa15",
+      "sha256": "54ed147ca15c82f9f372893145c8977ed208a7a48a0cb53b3fe5abdad33d78a5",
       "markers": [
         "PASS isolated navigation"
       ]
     },
     "ledger": {
       "passed": true,
-      "sha256": "da9dafb764f150365907463c9116277bd67557eefbef1497b353746ec4a20a2b",
+      "sha256": "7c145a4a8cfd01c60199e6bd0a120647b02bd9dac742063b2afad7096a9bd829",
       "markers": [
         "# fail 0",
         "check:functional-integrity"

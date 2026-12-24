@@ -1,5 +1,9 @@
 # What’s new in BARROS Remote Gateway v0.1.0-rc.2
 
+## v0.1.0-rc.4
+
+Disable the public Access Private Workspace button until further notice. This release removes public destination configuration. Older bookmarks cannot re-enable the control. Private users continue through the separately supplied private entry point.
+
 ## v0.1.0-rc.3
 
 Optional [Lex 4i adapter and private workstation](docs/LEX.md), explicit scopes and bounded upload. The public sandbox remains isolated.

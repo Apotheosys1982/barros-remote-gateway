@@ -2,17 +2,7 @@
 
 ## From the public sandbox
 
-Select **Access Private Workspace**. Use the private address from your administrator if asked. A configured bookmark makes this a single click. Connect to the approved network first. If the page is unreachable, check the private connection and host or contact your administrator. Verify the destination address before entering a key. The access key belongs only on the private origin. Sign in there and upload operational documents again. This opens an independent tab. A sandbox role, file, draft or approval grants no access.
-
-The deployment operator sets WORKSPACE_SHA256 to the lowercase SHA-256 hex digest of the canonical HTTPS origin (including a nondefault port, no trailing slash) before npm run build. Generate it locally from the private installation with this command in the repository.
-
-```sh
-export WORKSPACE_SHA256="$(node --input-type=module -e 'import {file,read,digest} from "./server/store.mjs"; console.log(digest(new URL(read(file).provider.origin).origin))')"
-npm run build
-node tools/check-demo.mjs
-```
-
-Only demo/ may be published. With no pin the destination stays disabled. A different customer can build with their own installation digest. The operator can privately distribute a bookmark consisting of the sandbox root followed by #workspace= and the percent-encoded origin. The browser removes the fragment on load. It accepts only the matching origin and links only to its root. A digest can be guessed and is neither a secret nor authentication. Keep bookmarks and private destinations outside public artifacts. No public request probes private services. The link suppresses opener and referrer. A failed private navigation is reported by the browser, with troubleshooting guidance in the original tab.
+Private workspace navigation is temporarily disabled on all public builds by operator instruction. The disabled control has no destination, address entry, activation handler or pin. Legacy bookmark fragments cannot activate it. Open the independent installation directly using private administrator instructions. Sign in there and upload operational documents again. Enabling the public control requires a separate operator decision and a new qualified release.
 
 ## Enrollment and return
 

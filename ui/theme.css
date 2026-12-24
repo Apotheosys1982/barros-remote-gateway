@@ -641,3 +641,6 @@ details {
 }
 
 .login label{display:block;font-size:1rem;margin:1rem 0}.login input{display:block;padding:.7rem;width:100%;min-height:46px;margin-top:.4rem;font-size:16px;border:1px solid var(--line);border-radius:8px}.login button{margin: .7rem 0}
+
+.workspace-link button:disabled,.workspace-link button:disabled:hover {background:#eceeed;border:1px solid #c2c7c5;color:#555b59;opacity:1;cursor:not-allowed;box-shadow:none;transform:none;user-select:none;flex-wrap:wrap}
+.workspace-link button:disabled small{color:inherit;flex-basis:100%;font-size:.75rem;line-height:1.2;margin:0}
