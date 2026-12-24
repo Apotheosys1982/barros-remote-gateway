@@ -1,0 +1,150 @@
+{
+  "order": "BARROS-GATEWAY-001",
+  "version": "0.1.0-rc.1",
+  "inventory": [
+    {
+      "RequirementId": "BRG-1",
+      "Section": "Private gateway",
+      "OriginalInstruction": "Private gateway",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "server/start.mjs"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "isolated Mac",
+      "EvidencePath": [
+        "test/browser.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "physical device"
+    },
+    {
+      "RequirementId": "BRG-2",
+      "Section": "Private provider",
+      "OriginalInstruction": "Private provider",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "server/network.mjs"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "route checked",
+      "EvidencePath": [
+        "tools/host.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "phone and reboot"
+    },
+    {
+      "RequirementId": "BRG-3",
+      "Section": "Account isolation",
+      "OriginalInstruction": "Account isolation",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "server/auth.mjs"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "virtual credentials",
+      "EvidencePath": [
+        "test/browser.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "hardware passkeys"
+    },
+    {
+      "RequirementId": "BRG-4",
+      "Section": "Shared records",
+      "OriginalInstruction": "Shared records",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "adapters/claims.mjs"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "synthetic",
+      "EvidencePath": [
+        "test/browser.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "ERP"
+    },
+    {
+      "RequirementId": "BRG-5",
+      "Section": "Restricted project access",
+      "OriginalInstruction": "Restricted project access",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "adapters/voice.mjs"
+      ],
+      "ImplementationStatus": "Partial",
+      "VerificationStatus": "local ask",
+      "EvidencePath": [
+        "test/browser.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "full mobile parity"
+    },
+    {
+      "RequirementId": "BRG-6",
+      "Section": "Evidence contract",
+      "OriginalInstruction": "Evidence contract",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "adapters/evidence.mjs"
+      ],
+      "ImplementationStatus": "Fixture",
+      "VerificationStatus": "browser executive",
+      "EvidencePath": [
+        "test/interop.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "production integration"
+    },
+    {
+      "RequirementId": "BRG-7",
+      "Section": "Document recognition",
+      "OriginalInstruction": "Document recognition",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "ui/read-document.js"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "live sandbox",
+      "EvidencePath": [
+        "test/document.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "field corpus and iOS"
+    },
+    {
+      "RequirementId": "BRG-8",
+      "Section": "Sandbox separation",
+      "OriginalInstruction": "Sandbox separation",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "ui/demo.js"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "live and local",
+      "EvidencePath": [
+        "tools/check-demo.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "continuous checks"
+    },
+    {
+      "RequirementId": "BRG-9",
+      "Section": "Recovery",
+      "OriginalInstruction": "Recovery",
+      "AssignedResponsibility": "Remote Gateway",
+      "ImplementationLocation": [
+        "tools/provision.mjs"
+      ],
+      "ImplementationStatus": "Implemented",
+      "VerificationStatus": "fixture rollback",
+      "EvidencePath": [
+        "test/browser.mjs",
+        "BLACKBOX.md"
+      ],
+      "OutstandingWork": "distinct gateway versions"
+    }
+  ]
+}

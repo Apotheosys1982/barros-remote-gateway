@@ -1,0 +1,40 @@
+{
+  "version": "0.1.0-rc.1",
+  "source": "776718d",
+  "deployment": "6b2d8597a1c6719a64ac4c60",
+  "trees": {
+    "demo": "e0dc99c34f405400ea044fb521c2649a2d9a0ab18177bcc5bb9361908d2bfd3c",
+    "dist": "451a997ede2687a2fa1e9e30c6752482ab80dcef6f6bcba07d270db325a99546"
+  },
+  "automated": {
+    "unit": [
+      7,
+      7
+    ],
+    "claimsAlone": true,
+    "voiceBridge": true,
+    "hostedOcrPages": 2,
+    "liveReadMs": [
+      2850,
+      2813
+    ],
+    "jpeg": true,
+    "malformedRejected": true,
+    "simultaneousCommits": [
+      1,
+      2
+    ],
+    "privateReviewedImport": true,
+    "virtualCredentials": true,
+    "executiveFixtureInference": 0
+  },
+  "open": [
+    "physical phone",
+    "cold host restart",
+    "production migration",
+    "enterprise security assessment",
+    "cross-version gateway upgrade",
+    "full VoiceForge workflows",
+    "live ERP"
+  ]
+}

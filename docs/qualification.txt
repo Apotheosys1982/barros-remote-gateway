@@ -1,0 +1,29 @@
+
+> @barros/remote-gateway@0.1.0-rc.1 browser
+> node test/browser.mjs
+
+PASS demo, responsive admin and workspace, role switch, local workflow, no fetch or XHR
+Startup ms 215
+PASS gateway alone, passkey enrollment, spent invitation and nonadministrator rejected
+Startup ms 205
+PASS ClaimsForge only, no VoiceForge registered or running in installation
+Startup ms 155
+PASS VoiceForge bridge, project and local question
+PASS private OCR to reviewed import, scoped read denial and shared approval
+PASS same records, scoped visibility, attribution, duplicate replay, 1/2 concurrent commits, reconnect and stale rejection
+PASS active permission withdrawal, reauthentication, session and device revocation
+PASS independent stop, read and restart
+Authenticated evidence ms p50/p95 4.03 5.32
+CPU percent, RSS KiB per process 5.6  82656
+  1.3  57232
+  2.7  59296
+Quiet CPU % RSS KiB 0.0  62816
+  0.0  46864
+  0.0  53856
+PASS crash and persisted record recovery ms 761
+Startup ms 159
+PASS restart, audit, persisted receipt
+Startup ms 162
+PASS fixture upgrade and receipt ms 1050
+Startup ms 160
+PASS rollback and receipt ms 1108

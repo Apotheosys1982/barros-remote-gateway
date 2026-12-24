@@ -1,6 +1,6 @@
 # BARROS Remote Gateway
 
-[![Start here](docs/badges/start.svg)](https://barros-remote-gateway.netlify.app/) [![Read architecture](docs/badges/design.svg)](ARCHITECTURE.md) [![Verify recovery](docs/badges/restore.svg)](RECOVERY.md)
+<a href="https://barros-remote-gateway.netlify.app/"><img alt="Start here" src="docs/badges/start.svg"></a> <a href="ARCHITECTURE.md"><img alt="Read architecture" src="docs/badges/design.svg"></a> <a href="RECOVERY.md"><img alt="Verify recovery" src="docs/badges/restore.svg"></a>
 
 [**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.1](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.1) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
 

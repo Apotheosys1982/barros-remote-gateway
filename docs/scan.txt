@@ -1,0 +1,13 @@
+Reader ms 2358
+Page 1 NORTH MILL
+Purchase order
+Order ID: PO-4827
+Customer: North Mill
+SKU: AX-120
+
+Quantity: 24
+
+Unit price: 12.50
+
+Training document / Page 1 of 2
+PASS raster PDF pages 1 and 2, review gate, correction, approval, reset, CSV, JSON, duplicate block, escalation, same-origin GET only

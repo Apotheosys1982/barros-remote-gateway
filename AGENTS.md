@@ -1,0 +1,7 @@
+# Maintenance instructions
+
+Preserve both build boundaries. Public visitors get a clearly labeled sandbox with local document processing and simulated transactions. Private users get credential checks, real server grants and shared authoritative application records. Never copy an installation home, project data, real documents, authentication state or confidential conversations into a build, receipt or commit.
+
+Read CONTRACT.md, SECURITY.md, LEDGER.md and BLACKBOX.md. Consult the [Intervention Ledger](https://github.com/Apotheosys1982/barros-intervention-ledger) before changing architecture. Establish recovery and verify the exact controller, adapter and UI revision. Keep Fieldnote and unrelated applications independent. Enforce privileges in the service. Never replace an unavailable operation with unlabelled generated results.
+
+After a clean install run npm test, npm run build, node tools/check-demo.mjs, npm run browser and node test/document.mjs. Authorized application owners also run with CLAIMS and VOICE roots and node test/interop.mjs. Test the deployed sandbox with DEMO_ONLY=1 and DEMO_URL ending in a slash. Capture receipts, include independent raster input and malformed file tests. Look for private network calls, verify reset and record mismatches. Serve demo/ alone. Keep the Git tag, release assets, homepage, qualification and deployment aligned. No claims about physical devices based on viewports.
