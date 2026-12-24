@@ -1,3 +1,4 @@
+import Extension from "legal-extension";
 import WorkspaceLink from "./WorkspaceLink.jsx";
 import Documents from "@barros/claims-review";
 import React, { useState as use, useEffect, useRef } from "react";
@@ -526,7 +527,9 @@ function App() {
         )}
         {open &&
           (open.status === "Available" ? (
-            DEMO && open.id === "claimsforge" ? (
+            !DEMO && open.id === "lex4i" ? (
+              <Extension key={open.id + u.id} api={api} open={open} />
+            ) : DEMO && open.id === "claimsforge" ? (
               <Documents
                 sandbox
                 key={u.id}

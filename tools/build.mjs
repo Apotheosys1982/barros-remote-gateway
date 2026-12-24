@@ -11,7 +11,19 @@ for (const demo of [false, true]) {
   await build({
     publicDir: false,
     resolve: {
+      dedupe: [
+        "react",
+        "react-dom",
+        "pdfjs-dist",
+        "tesseract.js",
+        "@barros/document-reader",
+      ],
       alias: {
+        "legal-extension": resolve(
+          !demo && process.env.LEX
+            ? process.env.LEX + "/gateway/Private.jsx"
+            : "ui/NoExtension.jsx",
+        ),
         "gateway-client": resolve(demo ? "ui/demo.js" : "ui/private.js"),
       },
     },
@@ -47,6 +59,19 @@ for (const demo of [false, true]) {
     .join("\n\n");
   fs.writeFileSync(dir + "/notices.txt", notices);
   installReader(dir);
+  if (!demo && process.env.LEX)
+    for (const name of ["@barros/cooperative-runtime", "pdf-lib"])
+      fs.appendFileSync(
+        dir + "/notices.txt",
+        fs.readFileSync(
+          resolve(
+            process.env.LEX,
+            "node_modules",
+            name,
+            name === "pdf-lib" ? "LICENSE.md" : "LICENSE",
+          ),
+        ),
+      );
   fs.copyFileSync("samples/example.pdf", dir + "/assets/example.pdf");
   const svg = (w, h, body) =>
     new Resvg(

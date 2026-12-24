@@ -7,7 +7,7 @@ const scope = z.string().regex(/^[a-z]+\.[a-z]+$/);
 export const manifest = z.strictObject({
   id: word,
   name: z.string().min(1).max(48),
-  version: z.string().regex(/^\d+\.\d+\.\d+$/),
+  version: z.string().regex(/^\d+\.\d+\.\d+(?:-rc\.\d+)?$/),
   contract: z.literal(1),
   endpoint: z.literal("ipc:adapter"),
   health: z.literal("ping"),

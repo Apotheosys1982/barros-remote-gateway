@@ -206,11 +206,17 @@ const server = createServer(async (req, res) => {
         req.headers.origin === s.provider.origin &&
         req.headers["content-type"] === "application/json",
     );
+    const intake = req.url === "/intake";
+    if (intake) {
+      const bearer = req.headers.authorization;
+      check(bearer?.startsWith("Bearer "), 401);
+      check(permit(auth.resolve(bearer.slice(7), key).user, "legal.write"));
+    }
     let buf = "";
     req.setEncoding("utf8");
     for await (const chunk of req) {
       buf += chunk;
-      check(buf.length <= 16384, 413);
+      check(buf.length <= (intake ? 1700000 : 16384), 413);
     }
     const raw = JSON.parse(buf);
     if (req.url === "/challenge") return json(await auth.issue(key, raw));
@@ -227,7 +233,8 @@ const server = createServer(async (req, res) => {
     }
     if (req.url === "/view") return json(summarize(u));
     if (req.url === "/admin") return json(admin(u, raw));
-    check(req.url === "/invoke", 404);
+    check(intake || req.url === "/invoke", 404);
+    if (intake) check(raw.app === "lex4i" && raw.op === "ingest");
     const { app, op, body } = z
       .strictObject({
         app: token,

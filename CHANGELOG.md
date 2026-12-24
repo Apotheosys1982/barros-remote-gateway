@@ -1,5 +1,9 @@
 # What’s new in BARROS Remote Gateway v0.1.0-rc.2
 
+## v0.1.0-rc.3
+
+Optional [Lex 4i adapter and private workstation](docs/LEX.md), explicit scopes and bounded upload. The public sandbox remains isolated.
+
 [Try the public sandbox](https://barros-remote-gateway.netlify.app/). Use a new test scan. Check an entry against the independent training registry. Select **Access Private Workspace** to open a separately authenticated installation. You need a private connection and the address or bookmark issued by your administrator. Re-upload operational documents after signing in.
 
 - ClaimsForge 0.5.0 owns intake, reconciliation and application transactions. The sandbox consumes the same versioned browser packages.

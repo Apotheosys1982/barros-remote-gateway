@@ -37,6 +37,8 @@ export const roles = {
   ],
   employee: ["orders.read", "orders.inspect", "claims.read", "studio.read"],
   reviewer: ["orders.read", "claims.read"],
+  legal: ["legal.read", "legal.write"],
+  curator: ["legal.read", "legal.write", "legal.manage", "legal.export"],
   auditor: ["audit"],
 };
 export const permit = (user, scope) =>

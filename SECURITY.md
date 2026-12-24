@@ -1,5 +1,7 @@
 # Security posture
 
+Review the [authenticated intake limits and trust boundary](docs/LEX.md) before enabling the optional workstation.
+
 Evaluation candidate. Use synthetic or redacted test data. Have the customer security owner review isolation, retention, network policy and recovery before handling live information. Report concerns privately to the maintainer. Never publish session tokens, pairing files, tailnet details, order content or private adapter bundles.
 
 The server binds loopback. The provider validates origin and peer context. WebAuthn requires user verification. Challenges expire after 90 seconds. Pairing grants and in-memory sessions expire after ten minutes. Active grant, session and device checks apply to operations. Reauthentication replaces the credential's session. The gateway issues no browser-persistent bearer token. Rotation uses re-enrollment and retirement. Device here denotes a credential associated with a network peer. Synced passkeys do not attest physical hardware.

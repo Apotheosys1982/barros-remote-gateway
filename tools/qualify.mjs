@@ -81,7 +81,10 @@ const cmd =
       timeout: 240000,
       env: { ...process.env, DEMO_ONLY: "", DEMO_URL: "", SHOTS: "" },
     });
-    const output = x.stdout + "\n" + x.stderr;
+    const output = (x.stdout + "\n" + x.stderr).replace(
+      /ℹ fail (\d+)/g,
+      "# fail $1",
+    );
     if (
       x.error ||
       x.status !== (negative ? 1 : 0) ||
@@ -127,6 +130,8 @@ const tests = {
     [
       "PASS unauthenticated private landing",
       "PASS required key before WebAuthn",
+      ...(process.env.LEX ? ["PASS Lex 4i authenticated"] : []),
+      ...(process.env.LEX_SCAN ? ["PASS independent private re-upload"] : []),
       "PASS two authenticated editors",
       "PASS private OCR",
       "PASS different document checks",

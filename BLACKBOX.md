@@ -1,5 +1,9 @@
 # BLACKBOX · v0.1.0-rc.2 · 24 December 2026
 
+## v0.1.0-rc.3
+
+[Fresh EIL receipt](docs/lex-qualification.json). Virtual passkeys and synthetic documents. Two legal reviewers, independent note editors, source checks, real private OCR re-upload, stale rejection and access withdrawal. Nine Gateway unit tests and existing ClaimsForge and VoiceForge bridge checks passed. No physical, production or organization-scale acceptance.
+
 Mac, Node 22.22.3, Chrome virtual authenticators and synthetic data. [Candidate checks](docs/qualification.json) contain implementation digests, test output digests, required markers and open rows. The [release](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.2) carries separate synchronization evidence.
 
 | Requirement | Observed disposition |

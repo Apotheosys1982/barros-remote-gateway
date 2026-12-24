@@ -1,8 +1,10 @@
 # BARROS Remote Gateway
 
+[Private Lex 4i integration](docs/LEX.md) · [Public evidence workstation](https://barros-lex-4i.netlify.app/)
+
 <a href="https://barros-remote-gateway.netlify.app/"><img alt="Start here" src="docs/badges/start.svg"></a> <a href="ARCHITECTURE.md"><img alt="Read architecture" src="docs/badges/design.svg"></a> <a href="RECOVERY.md"><img alt="Verify recovery" src="docs/badges/restore.svg"></a>
 
-[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.2](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.2) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
+[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.3](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.3) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
 
 One customer-controlled computer can serve applications to multiple authorized people. Each person has their own session. The application service commits shared records, validates changes and rejects stale writes.
 

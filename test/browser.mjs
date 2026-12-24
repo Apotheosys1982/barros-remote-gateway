@@ -293,6 +293,17 @@ try {
       }
       await employee.sign();
       await reader.sign();
+      if (process.env.LEX) {
+        await stop();
+        cli("tools/provision.mjs", "lex", process.env.LEX);
+        await started();
+        await owner.sign();
+        await employee.sign();
+        await reader.sign();
+        await (
+          await import("./lex.mjs")
+        ).qualifyLegal({ owner, user, admin, reader });
+      }
       const rec = { record: "MAIL-02" },
         get = (c) => c.invoke("evidence", rec);
       for (const [client, item] of [

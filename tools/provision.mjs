@@ -15,6 +15,19 @@ import { fingerprint, manifest, root, verify } from "../server/catalog.mjs";
 process.umask(0o077);
 const [kind, path] = process.argv.slice(2);
 const conf = {
+  lex: {
+    id: "lex4i",
+    name: "Lex 4i",
+    ops: {
+      matters: "legal.read",
+      create: "legal.manage",
+      read: "legal.read",
+      investigate: "legal.read",
+      original: "legal.export",
+      ingest: "legal.write",
+      revise: "legal.write",
+    },
+  },
   claims: {
     id: "claimsforge",
     name: "ClaimsForge",
@@ -73,6 +86,10 @@ if (kind === "rollback" || kind === "remove") {
         {
           scope,
           write: ![
+            "matters",
+            "read",
+            "investigate",
+            "original",
             "documents",
             "orders",
             "cases",

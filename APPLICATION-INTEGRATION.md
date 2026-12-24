@@ -1,5 +1,7 @@
 # Register an application
 
+[Lex 4i registration, scopes and recovery](docs/LEX.md) · contract 1 accepts numeric release candidates.
+
 Only the trusted host operator provisions code. The web administrator can enable or stop approved packages. The [manifest validator](server/catalog.mjs) accepts contract 1, application ID, display name, numeric release, fixed IPC endpoint, ping health, organization.json storage, snapshot recovery and a mapping of operation names to scope and write flag. The installer binds a digest to each release. No remote destination or command field is accepted.
 
 With the gateway stopped, in an authorized checkout with its dependencies installed, set CLAIMS and VOICE to the respective absolute roots.
