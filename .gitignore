@@ -1,0 +1,9 @@
+node_modules/
+dist/
+demo/
+.netlify/
+*.bundle
+*.tgz
+*.log
+.env*
+.DS_Store

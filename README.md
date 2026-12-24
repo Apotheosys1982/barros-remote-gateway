@@ -1,0 +1,43 @@
+# BARROS Remote Gateway
+
+[![Start here](docs/badges/start.svg)](https://barros-remote-gateway.netlify.app/) [![Read architecture](docs/badges/design.svg)](ARCHITECTURE.md) [![Verify recovery](docs/badges/restore.svg)](RECOVERY.md)
+
+[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.1](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.1) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
+
+One customer-controlled computer can serve applications to multiple authorized people. Each person has their own session. The application service commits shared records, validates changes and rejects stale writes.
+
+## Try the sandbox
+
+Choose **Open sandbox**. Use the [two-page scan](samples/example.pdf) or a redacted purchase order. See the original page alongside the recognized text. Compare source and proposed values, then confirm your review. Try changing the proposed quantity from 24 to 240 before adding. Check the order, resolve the difference and approve. Switch to Reviewer to inspect the same result without write controls.
+
+![Scanned page and recognized text](docs/proof.png)
+
+| | Public sandbox | Private installation |
+|---|---|---|
+| Document reader | In-browser English OCR on rendered pages | Same local reader |
+| Identity | Switch sample roles | Peer admission and verified passkeys |
+| Records | In-memory tab, reload resets | Reviewed fields in a shared application service |
+| Connections | Static assets, no gateway client | Same-origin authenticated operations |
+| ERP | Simulated | Simulated in this candidate |
+
+Use test data only. Up to 20 pages and 15 MB per PDF or image. CSV and JSON are capped at 64 KB per file. Up to 10 orders per sandbox or private import, one product per order. Field suggestions use printed labels. Review the source by hand. This release has no live ERP connector.
+
+## Run a clean evaluation
+
+On macOS with Node 22.18+ and Chrome installed, use a fresh checkout.
+
+```sh
+sh tools/install.sh
+npm run browser
+node test/document.mjs
+node tools/manage.mjs init local
+npm start
+```
+
+Open the local address in the private pairing file described in [Installation](INSTALLATION.md). The gateway starts with zero applications. The public build is fully reproducible from this repository. Connecting the real adapters requires the separately authorized application checkouts. No model or hosted inference account required.
+
+![Administration overview with synthetic records](docs/overview.png)
+
+[Administration](ADMINISTRATION.md) · [Application integration](APPLICATION-INTEGRATION.md) · [Contract](CONTRACT.md) · [Threat model](THREAT-MODEL.md) · [Security](SECURITY.md) · [Ledger](LEDGER.md) · [Third parties](NOTICE.md) · [License](LICENSE)
+
+Release candidate for evaluation. Physical phone acceptance, full VoiceForge migration, cold boot and production security review remain open.
