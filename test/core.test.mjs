@@ -79,3 +79,58 @@ test("A session at its expiry is rejected, independent of other clients", () => 
   auth.revoke("user", "one");
   assert.throws(() => auth.resolve(20, "n"));
 });
+
+import { digest, secret } from "../server/store.mjs";
+test("Key gates one credential on one peer and excludes retired or suspended identities", async () => {
+  const first = secret(),
+    second = secret();
+  const users = [
+    { id: "a", status: "enabled" },
+    { id: "b", status: "enabled" },
+  ];
+  const devices = [first, second].map((k, i) => ({
+    id: i ? "QkJC" : "QUFB",
+    accessHash: digest(k),
+    user: users[i].id,
+    peer: "n",
+  }));
+  const auth = authority({
+    users,
+    devices,
+    invites: [],
+    provider: { origin: "https://gateway.example" },
+  });
+  for (const raw of [
+    {},
+    { accessKey: secret() },
+    { accessKey: first, code: "a".repeat(24) },
+  ])
+    await assert.rejects(auth.issue("n", raw));
+  await assert.rejects(auth.issue("other", { accessKey: first }));
+  const { ref, options } = await auth.issue("n", { accessKey: first });
+  assert.deepEqual(
+    options.allowCredentials.map((x) => x.id),
+    ["QUFB"],
+  );
+  await assert.rejects(
+    auth.finish("n", { ref, response: { id: devices[1].id } }),
+    /refused/,
+  );
+  users[0].status = "suspended";
+  await assert.rejects(auth.issue("n", { accessKey: first }));
+  devices[1].retired = true;
+  await assert.rejects(auth.issue("n", { accessKey: second }));
+  assert.equal(auth.sessions.size, 0);
+});
+test("Limit repeated invalid key requests", async () => {
+  const auth = authority({
+    users: [],
+    devices: [],
+    provider: { origin: "https://gateway.example" },
+  });
+  for (let i = 0; i < 24; i++)
+    await assert.rejects(auth.issue("n", { accessKey: secret() }), {
+      code: 403,
+    });
+  await assert.rejects(auth.issue("n", {}), { code: 429 });
+});

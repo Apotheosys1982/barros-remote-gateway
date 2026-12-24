@@ -14,14 +14,17 @@ for (const file of readdirSync("demo", {
   if (file.name === "reader.js") {
     // Pinned URL parser includes a regex for localhost. Require exact worker bytes.
     const worker =
-      readFileSync("tools/language.js", "utf8") +
+      readFileSync(
+        new URL(import.meta.resolve("@barros/document-reader/language")),
+        "utf8",
+      ) +
       "\n" +
       readFileSync("node_modules/tesseract.js/dist/worker.min.js", "utf8");
     assert.ok(worker === content);
   } else if (!/woff2|png|pdf/.test(file.name))
     assert.ok(!/localhost/.test(content), file.name);
   assert.ok(
-    !/\.ts\.net|\/Users\/|127\.0\.0\.1|\/challenge|\/invoke|\/verify|Bearer |@simplewebauthn|\.synthetic-v2|installation\.json/.test(
+    !/\.ts\.net|\/Users\/|127\.0\.0\.1|\/challenge|\/invoke|\/verify|Bearer |@simplewebauthn|Check access key|Sign in with passkey|issuedKey|\.synthetic-v2|installation\.json/.test(
       content,
     ),
     file.name,

@@ -10,3 +10,5 @@ The installation owner controls recovery and administrator grants. Administrator
 ## Physical acceptance to perform
 
 Use two approved peers and separate users. Verify owner enrollment and app switching, inspect a reviewed order from the second identity, attempt an unauthorised approval, change privileges during use, stop one application, inspect the other, then log out and verify denial. Retain only a sanitized receipt. Check Safari, Home Screen, page scans, interrupted connectivity and screen locking. This list remains open until performed on hardware.
+
+For every invitation, replacement, rotation and recovery apply the [independent verification policy](ACCESS.md). Never rely on voice, face, caller ID or inbound messages alone.

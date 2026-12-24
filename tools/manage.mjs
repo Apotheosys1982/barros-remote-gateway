@@ -5,6 +5,8 @@ import {
   check,
   home,
   enroll,
+  secret,
+  digest,
   init,
   audit,
   exclusive,
@@ -31,7 +33,17 @@ if (action === "init") {
 } else {
   exclusive();
   const s = read(file);
-  if (action === "recover" || action === "pair") {
+  if (action === "issue-key") {
+    const device = s.devices.find((d) => d.id === arg && !d.retired);
+    check(device);
+    const key = secret();
+    fs.writeFileSync(join(home, "AccessKey.txt"), key + "\n", {
+      flag: "wx",
+      mode: 0o600,
+    });
+    device.accessHash = digest(key);
+    console.log("Deliver AccessKey.txt privately and remove it after storage.");
+  } else if (action === "recover" || action === "pair") {
     const user = s.users.find((u) => u.role === "owner");
     if (action === "pair") check(!s.devices.some((d) => d.user === user.id));
     for (const d of s.devices) if (d.user === user.id) d.retired = true;
@@ -60,9 +72,12 @@ if (action === "init") {
     fs.cpSync(home, arg, {
       recursive: true,
       filter: (p) =>
-        !["events.jsonl.tmp", "service.lock", "Pairing.txt"].includes(
-          p.split("/").at(-1),
-        ),
+        ![
+          "AccessKey.txt",
+          "events.jsonl.tmp",
+          "service.lock",
+          "Pairing.txt",
+        ].includes(p.split("/").at(-1)),
     });
     const snap = read(join(arg, "installation.json"));
     snap.invites = [];

@@ -9,7 +9,7 @@ shasum -a 256 -c SHA256SUMS
 git clone gateway.bundle recovered
 cd recovered
 git fsck --full
-git checkout v0.1.0-rc.1
+git checkout v0.1.0-rc.2
 sh tools/install.sh
 npm run browser
 node test/document.mjs
@@ -26,3 +26,5 @@ An npm cache or dependency access is required. Compare same-platform tree hashes
 4. For a gateway rollback use the prior verified code and the latest compatible state. Preserve the current data separately before any restore. If schema is incompatible, reconcile accepted transactions and credential revocations before restoring a backup. Do not blindly re-enable old credentials. No automatic migration across incompatible schemas.
 5. Lost owner access requires trusted local identity verification. Stop the service and run `node tools/manage.mjs recover` to retire existing owner credentials and generate a replacement ticket. Confirm the approved peer and re-enroll. Never use recovery as routine login.
 6. To uninstall, stop the job, use `node tools/macos.mjs remove-login` if installed, verify its Serve route disappeared and preserve encrypted data before removing only the executable directory. Leave other routes untouched.
+
+Reapply the deployment-specific WORKSPACE_SHA256 as described in [ACCESS.md](ACCESS.md) to reproduce the public HTML. Local recovery without the pin leaves navigation unconfigured. Do not roll authentication back to passkey-only mode on a reachable host. Isolate the previous version for recovery or keep this build and roll back compatible application data separately. Snapshots exclude AccessKey.txt. Revoke lost credentials and rotate compromised keys after any restore.

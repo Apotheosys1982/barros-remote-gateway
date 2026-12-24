@@ -1,4 +1,5 @@
-import Documents from "./Documents.jsx";
+import WorkspaceLink from "./WorkspaceLink.jsx";
+import Documents from "@barros/claims-review";
 import React, { useState as use, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -57,15 +58,64 @@ function Brand() {
 }
 function Login({ run, error, busy }) {
   const [code, set] = use("");
+  const [register, mode] = use(false),
+    [step, stage] = use(null),
+    [issued, save] = use(null);
+  const clear = () => {
+    stage(null);
+    set("");
+  };
+  useEffect(() => {
+    if (!step && !issued) return;
+    const expire = setTimeout(
+      () => {
+        clear();
+        save(null);
+      },
+      issued ? 300000 : 85000,
+    );
+    return () => clearTimeout(expire);
+  }, [step, issued]);
+  const submit = () =>
+    run(async () => {
+      if (issued) {
+        issued.accept();
+        save(null);
+        return;
+      }
+      if (step) {
+        clear();
+        save((await step()) || null);
+        return;
+      }
+      const request = register ? { code } : { accessKey: code };
+      set("");
+      const next = await login(request);
+      stage(() => next);
+    });
   return (
     <main className="login">
       <Brand />
       <section>
-        <h1>{DEMO ? "Try the demo" : "Welcome back"}</h1>
+        <h1>
+          {DEMO
+            ? "Try the demo"
+            : issued
+              ? "Save your access key"
+              : register
+                ? "Enroll this device"
+                : "Welcome back"}
+        </h1>
         <p>
           {DEMO
             ? "Sandbox · Not the full version. Try your own test documents."
-            : "Use your passkey to enter this private workspace."}
+            : issued
+              ? "This key appears once. Store it separately from your passkey. You’ll need it before your passkey on future visits."
+              : step
+                ? "Your key was checked. Continue with your device within 85 seconds."
+                : register
+                  ? "Enter your one-time invitation before creating a passkey."
+                  : "Enter your device’s access key to continue to passkey verification."}
         </p>
         {DEMO ? (
           subjects.map((p) => (
@@ -75,33 +125,72 @@ function Login({ run, error, busy }) {
           ))
         ) : (
           <>
-            <button
-              className="primary"
-              disabled={busy}
-              onClick={() => run(() => login())}
-            >
-              <KeyRound />
-              Sign in with passkey
-            </button>
-            <details>
-              <summary>Enroll this device</summary>
+            {issued ? (
               <label>
-                One-time invitation
+                New access key
                 <input
-                  autoCorrect="off"
-                  autoCapitalize="none"
+                  readOnly
                   autoComplete="off"
-                  value={code}
-                  onChange={(e) => set(e.target.value.trim())}
+                  value={issued.key}
+                  onFocus={(e) => e.target.select()}
                 />
               </label>
+            ) : (
+              !step && (
+                <label>
+                  {register ? "One-time invitation" : "Access key"}
+                  <input
+                    type="password"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    value={code}
+                    maxLength={100}
+                    disabled={busy}
+                    onChange={(e) => set(e.target.value.trim())}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && code && !busy) submit();
+                    }}
+                  />
+                </label>
+              )
+            )}
+            <button
+              className="primary"
+              disabled={busy || (!issued && !step && !code)}
+              onClick={submit}
+            >
+              <KeyRound />
+              {issued
+                ? "I saved my key"
+                : step
+                  ? register
+                    ? "Create passkey"
+                    : "Sign in with passkey"
+                  : register
+                    ? "Check invitation"
+                    : "Check access key"}
+            </button>
+            {!issued && (
               <button
-                disabled={busy || !code}
-                onClick={() => run(() => login(code))}
+                disabled={busy}
+                onClick={() => {
+                  if (!step) mode(!register);
+                  clear();
+                }}
               >
-                Create passkey
+                {step
+                  ? "Start over"
+                  : register
+                    ? "Use an existing access key"
+                    : "Enroll this device"}
               </button>
-            </details>
+            )}
+            {!issued && !register && !step && (
+              <small>
+                Lost your key? Contact your installation administrator.
+              </small>
+            )}
           </>
         )}
         {error && <p role="alert">{error}</p>}
@@ -336,6 +425,7 @@ function App() {
             </button>
           )}
         </div>
+        {DEMO && <WorkspaceLink />}
         {error && (
           <div role="alert">
             {error}
@@ -437,7 +527,13 @@ function App() {
         {open &&
           (open.status === "Available" ? (
             DEMO && open.id === "claimsforge" ? (
-              <Documents key={u.id} app={open} api={api} refreshApp={refresh} />
+              <Documents
+                sandbox
+                key={u.id}
+                app={open}
+                api={api}
+                refreshApp={refresh}
+              />
             ) : (
               <Workspace key={open.id + u.id} {...{ open, run, busy }} />
             )
@@ -723,7 +819,12 @@ function Workspace({ open: a, run, busy }) {
         const next = await call(tab);
         if (alive) {
           set(next);
-          if (evidence && evidence.revision !== next.revision) flag(true);
+          if (
+            evidence &&
+            evidence.revision !==
+              next.items.find((x) => x.id === evidence.record)?.revision
+          )
+            flag(true);
         }
       } catch {
         if (alive) flag(true);

@@ -157,6 +157,25 @@ try {
   console.log("PASS independently generated JPEG, new numeric ID and quantity");
   await b("Discard").click();
   await load({
+    name: "wrong-price.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({
+        order: "P-" + number,
+        customer: "North Mill",
+        sku: "AX-120",
+        quantity: 7,
+        unitPrice: 12.49,
+      }),
+    ),
+  });
+  await p.getByRole("checkbox").check();
+  await b("Add to sandbox").click();
+  await b("Check order").click();
+  await p.getByText("Registry hold", { exact: true }).waitFor();
+  assert.equal(await b("Approve simulated order").count(), 0);
+  console.log("PASS copied wrong contract price held");
+  await load({
     name: "bad.pdf",
     mimeType: "application/pdf",
     buffer: Buffer.from("bad"),

@@ -4,6 +4,7 @@ import {
   verifyRegistrationResponse,
   verifyAuthenticationResponse,
 } from "@simplewebauthn/server";
+import { timingSafeEqual } from "node:crypto";
 import fs from "node:fs";
 import { dirname, join } from "node:path";
 import { z } from "zod";
@@ -44,14 +45,30 @@ export function authority(s, now = Date.now) {
     const a = attempts.get(key) || { count: 0, until: now() + 60000 };
     attempts.set(key, a);
     check(++a.count <= 24, 429);
-    const { code } = z
+    const { code, accessKey } = z
       .strictObject({
+        accessKey: z.string().max(100).optional(),
         code: z
           .string()
           .regex(/^[a-f0-9]{24}$/)
           .optional(),
       })
       .parse(raw);
+    check(Boolean(code) !== (accessKey !== undefined));
+    let device;
+    if (!code) {
+      check(/^[A-Za-z0-9_-]{43}$/.test(accessKey ?? ""));
+      const hash = Buffer.from(digest(accessKey), "hex");
+      device = s.devices.find(
+        (d) =>
+          d.peer === key &&
+          !d.retired &&
+          d.accessHash &&
+          timingSafeEqual(Buffer.from(d.accessHash, "hex"), hash) &&
+          allowed(d.user, d.id, key),
+      );
+      check(device);
+    }
     const ref = id(),
       user =
         code &&
@@ -79,13 +96,15 @@ export function authority(s, now = Date.now) {
       : await generateAuthenticationOptions({
           rpID,
           userVerification: "required",
-          allowCredentials: keys,
+          allowCredentials: [{ id: device.id }],
         });
     challenges.set(ref, {
       challenge: options.challenge,
       key,
       user,
       hash: code && digest(code),
+      device: device?.id,
+      accessHash: device?.accessHash,
       until: now() + 90000,
     });
     return { ref, options };
@@ -102,7 +121,7 @@ export function authority(s, now = Date.now) {
       requireUserVerification: true,
       response,
     };
-    let d;
+    let d, issuedKey;
     if (c.user) {
       const result = await verifyRegistrationResponse(expected);
       check(result.verified && result.registrationInfo);
@@ -114,7 +133,9 @@ export function authority(s, now = Date.now) {
           !s.devices.some((device) => device.id === k.id) &&
           s.users.some((u) => u.id === c.user && u.status === "enabled"),
       );
+      issuedKey = secret();
       d = {
+        accessHash: digest(issuedKey),
         id: k.id,
         peer: key,
         user: c.user,
@@ -133,7 +154,12 @@ export function authority(s, now = Date.now) {
       d = s.devices.find(
         (d) => d.id === response.id && d.peer === key && !d.retired,
       );
-      check(d);
+      check(
+        d &&
+          d.id === c.device &&
+          d.accessHash === c.accessHash &&
+          allowed(d.user, d.id, key),
+      );
       const counter = d.counter;
       const result = await verifyAuthenticationResponse({
         ...expected,
@@ -144,7 +170,10 @@ export function authority(s, now = Date.now) {
         },
       });
       check(
-        result.verified && d.counter === counter && allowed(d.user, d.id, key),
+        result.verified &&
+          d.counter === counter &&
+          d.accessHash === c.accessHash &&
+          allowed(d.user, d.id, key),
       );
       d.counter = result.authenticationInfo.newCounter;
     }
@@ -160,7 +189,7 @@ export function authority(s, now = Date.now) {
       };
     sessions.set(token, session);
     audit("Session started", d.user, session.id);
-    return { token, until: session.until };
+    return { token, until: session.until, issuedKey };
   }
   return { resolve, issue, finish, revoke, sessions, purge };
 }

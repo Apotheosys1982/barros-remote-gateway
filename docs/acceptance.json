@@ -1,0 +1,144 @@
+[
+  {
+    "id": "recognition",
+    "owner": "ClaimsForge",
+    "implementation": [
+      "05_Packages/DocumentReader/read-document.js",
+      "05_Packages/DocumentReader/assets.js"
+    ],
+    "proof": [
+      "fixedReader",
+      "standalone",
+      "private",
+      "sandbox"
+    ],
+    "release": "candidate",
+    "simulation": "Fresh image-only documents, English",
+    "dependency": "Reader independent from ClaimsForge domain and Gateway",
+    "remaining": "Diverse real layouts and device trials"
+  },
+  {
+    "id": "reconciliation",
+    "owner": "ClaimsForge",
+    "implementation": [
+      "05_Packages/OrderReview/orders.js",
+      "05_Packages/OrderReview/registries.json",
+      "05_Packages/OrderReview/Documents.jsx"
+    ],
+    "proof": [
+      "claims",
+      "standalone",
+      "private",
+      "sandbox"
+    ],
+    "release": "candidate",
+    "simulation": "Training customers, contracts and existing POs. ERP simulated",
+    "dependency": "Reviewed and proposed values stay separate from registry",
+    "remaining": "External authority and supplier authentication"
+  },
+  {
+    "id": "shared-edits",
+    "owner": "ClaimsForge",
+    "implementation": [
+      "05_Packages/Access/claims.mjs",
+      "05_Packages/OrderReview/intake.js",
+      "05_Packages/Workflows/OrderIngestionAndVerification/index.ts"
+    ],
+    "proof": [
+      "claims",
+      "private"
+    ],
+    "release": "candidate",
+    "simulation": "Separate browser sessions and training records",
+    "dependency": "Application owns record versions and validation",
+    "remaining": "Separate EDI and document journals"
+  },
+  {
+    "id": "access",
+    "owner": "Gateway",
+    "implementation": [
+      "server/start.mjs",
+      "server/services.mjs",
+      "adapters/claims.mjs",
+      "server/auth.mjs",
+      "ui/private.js",
+      "ui/main.jsx",
+      "tools/manage.mjs"
+    ],
+    "proof": [
+      "gateway",
+      "private",
+      "interoperability"
+    ],
+    "release": "candidate",
+    "simulation": "Isolated passkeys and an approved VoiceForge fixture",
+    "dependency": "Adapter binds the provisioned application",
+    "remaining": "Full VoiceForge mobile parity"
+  },
+  {
+    "id": "public",
+    "owner": "Gateway",
+    "implementation": [
+      "ui/demo.js",
+      "tools/check-demo.mjs",
+      "ui/WorkspaceLink.jsx",
+      "tools/build.mjs"
+    ],
+    "proof": [
+      "sandbox",
+      "gateway",
+      "navigation"
+    ],
+    "release": "candidate",
+    "simulation": "Temporary sandbox roles only, no enterprise calls",
+    "dependency": "Consumes both pinned application packages",
+    "remaining": "Verify live asset digests and behavior after release"
+  },
+  {
+    "id": "governance",
+    "owner": "Ledger",
+    "implementation": [
+      "tools/acceptance.mjs",
+      "skills/eil-functional-integrity/SKILL.md",
+      "intelligence/manifest.json"
+    ],
+    "proof": [
+      "ledger",
+      "discovery"
+    ],
+    "release": "candidate",
+    "simulation": "Protocol fixtures plus separate full browser challenge",
+    "dependency": "Reviewer-owned policy compared to candidate disclosures",
+    "remaining": "Review applicability to other products"
+  },
+  {
+    "id": "physical-device",
+    "owner": "Gateway",
+    "implementation": [],
+    "proof": [],
+    "release": "open",
+    "simulation": "Emulated viewports only",
+    "dependency": "Operator iPhone",
+    "remaining": "Operator exercise required"
+  },
+  {
+    "id": "production-security",
+    "owner": "Gateway",
+    "implementation": [],
+    "proof": [],
+    "release": "open",
+    "simulation": "Test installation",
+    "dependency": "Host and network review",
+    "remaining": "Independent security qualification"
+  },
+  {
+    "id": "enterprise-scale",
+    "owner": "ClaimsForge",
+    "implementation": [],
+    "proof": [],
+    "release": "open",
+    "simulation": "Small synthetic workload",
+    "dependency": "Customer operation and ERP",
+    "remaining": "Production load and ERP validation"
+  }
+]

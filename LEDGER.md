@@ -1,3 +1,11 @@
+# BARROS-GATEWAY-002 · December 24, 2026
+
+Preserved and independently fetched the pilot, ClaimsForge 0.4.0 and the Ledger before editing. The operator's private intervention review is represented by sanitized EIL-111–114. The prior release proved a recognition component while leaving standalone intake behind. Moved the reader and order implementation to their owner and made a fresh end-to-end test and ownership controls mandatory for qualification. The first registry test imported the consumer alias, corrected to the standalone source. Inspection of a second EDI document invalidated the first under the old global cursor. Target-specific reviews now survive intervening work. Alias-based duplicates and copied price discrepancies receive independent checks.
+
+Navigation testing initially missed the query-bearing fixture page and then reused a loaded page during a fragment-only transition. Matched the page by origin and path and started a fresh browser navigation to exercise the actual bookmark entry point. An admitted peer previously received a returning passkey challenge with no preliminary key. Added a per-credential gate and tested denial, enrollment, rotation and old key rejection. Recovery requires an independent human identity check. This remains an operator-controlled pilot.
+
+[Acceptance matrix](docs/acceptance.json) · [Executable evidence](docs/qualification.json) · [Public decision record](https://github.com/Apotheosys1982/barros-intervention-ledger/tree/v1.2.0/skills/eil-functional-integrity)
+
 # Implementation ledger · BARROS-GATEWAY-001
 
 Operator direction established private delivery, shared backend records, isolated user state, optional browser intelligence and a separately hosted functional sandbox. The sandbox must process user-provided scans. The host remains independent of inference.

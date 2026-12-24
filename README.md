@@ -2,9 +2,15 @@
 
 <a href="https://barros-remote-gateway.netlify.app/"><img alt="Start here" src="docs/badges/start.svg"></a> <a href="ARCHITECTURE.md"><img alt="Read architecture" src="docs/badges/design.svg"></a> <a href="RECOVERY.md"><img alt="Verify recovery" src="docs/badges/restore.svg"></a>
 
-[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.1](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.1) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
+[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.2](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.2) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
 
 One customer-controlled computer can serve applications to multiple authorized people. Each person has their own session. The application service commits shared records, validates changes and rejects stale writes.
+
+## Private access
+
+**Access Private Workspace** opens a fresh sign-in page on the approved private network. Enter the Gateway address from your administrator or open their configured bookmark first. No documents or session are carried over. Re-upload files privately. Returning users check a separate device access key before using their passkey. [Set up navigation and two-step sign-in](ACCESS.md).
+
+ClaimsForge 0.5.0 owns intake and reconciliation. [Review the workflow checks](docs/acceptance.json) and [release boundaries](BLACKBOX.md).
 
 ## Try the sandbox
 

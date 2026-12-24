@@ -1,0 +1,117 @@
+[
+  {
+    "id": "recognition",
+    "owner": "ClaimsForge",
+    "files": [
+      "05_Packages/DocumentReader/read-document.js",
+      "05_Packages/DocumentReader/assets.js"
+    ],
+    "proof": [
+      "fixedReader",
+      "standalone",
+      "private",
+      "sandbox"
+    ],
+    "release": "candidate"
+  },
+  {
+    "id": "reconciliation",
+    "owner": "ClaimsForge",
+    "files": [
+      "05_Packages/OrderReview/orders.js",
+      "05_Packages/OrderReview/registries.json",
+      "05_Packages/OrderReview/Documents.jsx"
+    ],
+    "proof": [
+      "claims",
+      "standalone",
+      "private",
+      "sandbox"
+    ],
+    "release": "candidate"
+  },
+  {
+    "id": "shared-edits",
+    "owner": "ClaimsForge",
+    "files": [
+      "05_Packages/Access/claims.mjs",
+      "05_Packages/OrderReview/intake.js",
+      "05_Packages/Workflows/OrderIngestionAndVerification/index.ts"
+    ],
+    "proof": [
+      "claims",
+      "private"
+    ],
+    "release": "candidate"
+  },
+  {
+    "id": "access",
+    "owner": "Gateway",
+    "files": [
+      "server/start.mjs",
+      "server/services.mjs",
+      "adapters/claims.mjs",
+      "server/auth.mjs",
+      "ui/private.js",
+      "ui/main.jsx",
+      "tools/manage.mjs"
+    ],
+    "proof": [
+      "gateway",
+      "private",
+      "interoperability"
+    ],
+    "release": "candidate"
+  },
+  {
+    "id": "public",
+    "owner": "Gateway",
+    "files": [
+      "ui/demo.js",
+      "tools/check-demo.mjs",
+      "ui/WorkspaceLink.jsx",
+      "tools/build.mjs"
+    ],
+    "proof": [
+      "sandbox",
+      "gateway",
+      "navigation"
+    ],
+    "release": "candidate"
+  },
+  {
+    "id": "governance",
+    "owner": "Ledger",
+    "files": [
+      "tools/acceptance.mjs",
+      "skills/eil-functional-integrity/SKILL.md",
+      "intelligence/manifest.json"
+    ],
+    "proof": [
+      "ledger",
+      "discovery"
+    ],
+    "release": "candidate"
+  },
+  {
+    "id": "physical-device",
+    "owner": "Gateway",
+    "files": [],
+    "proof": [],
+    "release": "open"
+  },
+  {
+    "id": "production-security",
+    "owner": "Gateway",
+    "files": [],
+    "proof": [],
+    "release": "open"
+  },
+  {
+    "id": "enterprise-scale",
+    "owner": "ClaimsForge",
+    "files": [],
+    "proof": [],
+    "release": "open"
+  }
+]

@@ -978,5 +978,19 @@
     "license": "MIT",
     "dev": false,
     "optional": false
+  },
+  {
+    "path": "node_modules/@barros/claims-review",
+    "version": "1.0.0",
+    "license": "SEE LICENSE IN LICENSE",
+    "dev": false,
+    "optional": false
+  },
+  {
+    "path": "node_modules/@barros/document-reader",
+    "version": "1.0.0",
+    "license": "SEE LICENSE IN LICENSE",
+    "dev": false,
+    "optional": false
   }
 ]

@@ -67,19 +67,36 @@ async function client() {
   page.setDefaultTimeout(6500);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base);
-  let token;
+  let token, accessKey;
   async function sign(code) {
     if (!code) await page.reload();
-    if (code) {
-      await page.locator("summary").click();
-      await page.getByLabel("One-time invitation").fill(code);
-    }
-    const res = page.waitForResponse((r) => r.url() === base + "/verify");
+    assert.equal(await by(page, "Sign in with passkey").count(), 0);
+    if (code) await by(page, "Enroll this device").click();
+    await page
+      .getByLabel(code ? "One-time invitation" : "Access key", { exact: true })
+      .fill(code || accessKey);
+    await by(page, code ? "Check invitation" : "Check access key").click();
+    const res = page.waitForResponse((r) => r.url() === base + "/verify", {
+      timeout: 8000,
+    });
     await by(page, code ? "Create passkey" : "Sign in with passkey").click();
     const resp = await res;
     assert.equal(resp.status(), 200);
-    token = (await resp.json()).token;
+    const result = await resp.json();
+    token = result.token;
+    if (code) {
+      accessKey = await page.getByLabel("New access key").inputValue();
+      assert.equal(accessKey.length, 43);
+      assert.ok(accessKey === result.issuedKey);
+      await by(page, "I saved my key").click();
+    } else assert.ok(!result.issuedKey);
     await by(page, "Log out").waitFor();
+    assert.ok(!JSON.stringify(await req("view")).includes(accessKey));
+    assert.ok(
+      !readFileSync(join(home, "installation.json"), "utf8").includes(
+        accessKey,
+      ),
+    );
   }
   async function req(path, body = {}, status = 200) {
     const resp = await fetch(base + "/" + path, {
@@ -107,6 +124,11 @@ async function client() {
   return {
     page,
     sign,
+    rotate: async (next) => {
+      await req("challenge", { accessKey }, 403);
+      accessKey = next;
+      await sign();
+    },
     req,
     get: () => req("view"),
     invoke: (op, body = {}, status = 200, app = "claimsforge") =>
@@ -169,6 +191,33 @@ try {
       .split("\n")
       .at(-1);
     await started();
+    const landing = await browser.newPage();
+    await landing.goto(base + "/");
+    await by(landing, "Check access key").waitFor({ timeout: 8000 });
+    assert.equal(await by(landing, "Sign in with passkey").count(), 0);
+    await landing
+      .getByLabel("Access key", { exact: true })
+      .fill("x".repeat(43));
+    await by(landing, "Check access key").click();
+    await landing.getByRole("alert").waitFor({ timeout: 6000 });
+    assert.equal(await by(landing, "Sign in with passkey").count(), 0);
+    assert.equal(
+      await landing.getByText("Access Private Workspace").count(),
+      0,
+    );
+    const denied = await landing.evaluate(
+      async () =>
+        (
+          await fetch("/view", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: "{}",
+          })
+        ).status,
+    );
+    assert.ok([401, 403].includes(denied), "Fresh session denied");
+    await landing.close();
+    console.log("PASS unauthenticated private landing and workspace denial");
     const owner = await client();
     await owner.sign(code);
     assert.equal((await owner.get()).apps.length, 0);
@@ -192,6 +241,12 @@ try {
       reader = await user("reviewer", ["MAIL-02"]);
     await reader.req("admin", { action: "create" }, 403);
     await reader.req("challenge", { code }, 403);
+    await reader.req("challenge", {}, 403);
+    await reader.req("challenge", { accessKey: "x".repeat(43) }, 403);
+    await reader.sign();
+    console.log(
+      "PASS required key before WebAuthn, denied missing and incorrect keys, real virtual-authenticator sign-in",
+    );
     console.log(
       "PASS gateway alone, passkey enrollment, spent invitation and nonadministrator rejected",
     );
@@ -278,13 +333,48 @@ try {
         .getByText(/Connection lost/)
         .first()
         .waitFor();
+      // A retains a pending MAIL-02 review while B opens MAIL-03.
+      const other = { record: "MAIL-03" };
+      await owner.invoke("inspect", {
+        ...other,
+        revision: 0,
+        operation: crypto.randomUUID(),
+      });
+      const third = await owner.invoke("evidence", other);
+      assert.equal(third.revision, 1);
+      assert.equal((await get(employee)).revision, 1);
       const fix = {
         ...rec,
         revision: 1,
         operation: crypto.randomUUID(),
         snapshot: (await get(employee)).snapshot,
       };
-      const fixed = await employee.invoke("correct", fix);
+      const [fixed, second] = await Promise.all([
+        employee.invoke("correct", fix),
+        owner.invoke("correct", {
+          ...other,
+          snapshot: third.snapshot,
+          revision: 1,
+          operation: crypto.randomUUID(),
+        }),
+      ]);
+      assert.equal(second.actor, (await owner.get()).user.id);
+      assert.equal((await owner.invoke("evidence", other)).revision, 2);
+      assert.equal((await get(employee)).receipt.actor, employee.id);
+      const race = { record: "EDI-08", revision: 0 };
+      const competing = await Promise.allSettled(
+        [owner, employee].map((c) =>
+          c.invoke("inspect", { ...race, operation: crypto.randomUUID() }),
+        ),
+      );
+      assert.equal(competing.filter((r) => r.status === "fulfilled").length, 1);
+      assert.match(
+        competing.find((r) => r.status === "rejected").reason.message,
+        /got 409/,
+      );
+      console.log(
+        "PASS two authenticated editors, different EDI reviews corrected concurrently, same-document compare-and-swap",
+      );
       await reader.page.context().setOffline(false);
       await by(reader.page, "Refresh").first().click();
       await reader.page
@@ -358,6 +448,61 @@ try {
       );
       console.log(
         "PASS private OCR to reviewed import, scoped read denial and shared approval",
+      );
+      const stock = await employee.invoke("documents");
+      const row = {
+        customer: "North Mill",
+        sku: "AX-120",
+        quantity: 11,
+        unitPrice: "12.50",
+      };
+      const make = (order) => ({
+        ...row,
+        order: crypto.randomUUID().slice(0, 8) + order,
+      });
+      const add = await owner.invoke("import", {
+        revision: stock.revision,
+        operation: crypto.randomUUID(),
+        reviewed: true,
+        rows: [make("A"), make("B"), { ...make("C"), unitPrice: 12.49 }],
+      });
+      const [, x, y, z] = (await employee.invoke("documents")).items;
+      assert.equal(x.id, add.id);
+      const command = (r, action) => ({
+        revision: r.revision,
+        id: r.id,
+        operation: crypto.randomUUID(),
+        action,
+      });
+      const [a, b] = await Promise.all([
+        owner.invoke("review", command(x, "check")),
+        employee.invoke("review", command(y, "check")),
+      ]);
+      assert.equal(a.status, "Ready");
+      assert.equal(b.status, "Ready");
+      const [, xr, yr] = (await owner.invoke("documents")).items;
+      assert.equal(xr.history[0].actor, (await owner.get()).user.id);
+      assert.equal(yr.history[0].actor, employee.id);
+      await employee.invoke("review", command(x, "check"), 409);
+      const same = await Promise.allSettled(
+        [owner, employee].map((c) => c.invoke("review", command(z, "check"))),
+      );
+      assert.equal(same.filter((s) => s.status === "fulfilled").length, 1);
+      assert.equal(
+        same.find((s) => s.status === "fulfilled").value.status,
+        "Registry hold",
+      );
+      assert.match(
+        same.find((s) => s.status === "rejected").reason.message,
+        /got 409/,
+      );
+      await owner.invoke(
+        "review",
+        command({ ...z, revision: 2 }, "approve"),
+        400,
+      );
+      console.log(
+        "PASS different document checks, same-record conflict, attributed receipts and independent price hold",
       );
       const cases = await employee.invoke("cases");
       assert.equal(cases.items.length, 2);
@@ -471,6 +616,29 @@ try {
           existsSync(
             join(fixture, "backup/records/claimsforge/organization.json"),
           ),
+        );
+        const state = JSON.parse(readFileSync(join(home, "installation.json")));
+        const credential = state.devices.find(
+          (d) =>
+            d.user === state.users.find((u) => u.role === "owner").id &&
+            !d.retired,
+        );
+        cli("tools/manage.mjs", "issue-key", credential.id);
+        const rotated = readFileSync(
+          join(home, "AccessKey.txt"),
+          "utf8",
+        ).trim();
+        assert.equal(rotated.length, 43);
+        cli("tools/manage.mjs", "snapshot", join(fixture, "after"));
+        assert.equal(existsSync(join(fixture, "after/AccessKey.txt")), false);
+        assert.ok(
+          !readFileSync(join(home, "events.jsonl"), "utf8").includes(rotated),
+        );
+        await started();
+        await owner.rotate(rotated);
+        await stop();
+        console.log(
+          "PASS old key revoked, new key accepted with existing passkey, secret excluded from snapshot and audit",
         );
         for (const key of [
           "05_Packages",

@@ -11,3 +11,5 @@ Use a dedicated, encrypted macOS user account with a supported browser, Node 22.
 7. Confirm the right application set, protected access, log out and sign back in. Add to Home Screen from Safari if desired. A sleeping or disconnected host cannot serve private requests.
 
 For Netlify publish only demo/ after running the checks in [AGENTS](AGENTS.md). Keep the private workspace and installed adapters off public hosts.
+
+Read [access key setup](ACCESS.md) before upgrading. On initial enrollment use Check invitation, create the passkey, then save the separately issued device key before continuing. A returning user needs both.

@@ -1,4 +1,4 @@
-import { ledger, intake } from "../adapters/intake.js";
+import { ledger, intake } from "@barros/claims-review/intake";
 let docs = ledger(true);
 // Offline sandbox. No gateway client or authorization primitives in this build.
 import { version } from "../package.json";
@@ -47,7 +47,7 @@ const apps = [
   {
     name: "ClaimsForge",
     id: "claimsforge",
-    version: "0.4.0",
+    version: "0.5.0",
     ops: [
       "orders",
       "documents",

@@ -1,40 +1,281 @@
 {
-  "version": "0.1.0-rc.1",
-  "source": "776718d",
-  "deployment": "6b2d8597a1c6719a64ac4c60",
-  "trees": {
-    "demo": "e0dc99c34f405400ea044fb521c2649a2d9a0ab18177bcc5bb9361908d2bfd3c",
-    "dist": "451a997ede2687a2fa1e9e30c6752482ab80dcef6f6bcba07d270db325a99546"
-  },
-  "automated": {
-    "unit": [
-      7,
-      7
-    ],
-    "claimsAlone": true,
-    "voiceBridge": true,
-    "hostedOcrPages": 2,
-    "liveReadMs": [
-      2850,
-      2813
-    ],
-    "jpeg": true,
-    "malformedRejected": true,
-    "simultaneousCommits": [
-      1,
-      2
-    ],
-    "privateReviewedImport": true,
-    "virtualCredentials": true,
-    "executiveFixtureInference": 0
+  "procedure": "EIL-FUNCTIONAL-INTEGRITY-001",
+  "at": "2026-12-24T21:35:11.028Z",
+  "rows": [
+    {
+      "id": "recognition",
+      "owner": "ClaimsForge",
+      "implementation": [
+        "05_Packages/DocumentReader/read-document.js",
+        "05_Packages/DocumentReader/assets.js"
+      ],
+      "proof": [
+        "fixedReader",
+        "standalone",
+        "private",
+        "sandbox"
+      ],
+      "release": "candidate",
+      "simulation": "Fresh image-only documents, English",
+      "dependency": "Reader independent from ClaimsForge domain and Gateway",
+      "remaining": "Diverse real layouts and device trials",
+      "digests": [
+        "eafdc95170dc7312d7e3c7be66227a4f98eccd2e49b982a0f9444f821a0ac855",
+        "da55fc4793990afc47b0b8921e88b509d23610f18c4717c38c8bc56b11c5ed3e"
+      ]
+    },
+    {
+      "id": "reconciliation",
+      "owner": "ClaimsForge",
+      "implementation": [
+        "05_Packages/OrderReview/orders.js",
+        "05_Packages/OrderReview/registries.json",
+        "05_Packages/OrderReview/Documents.jsx"
+      ],
+      "proof": [
+        "claims",
+        "standalone",
+        "private",
+        "sandbox"
+      ],
+      "release": "candidate",
+      "simulation": "Training customers, contracts and existing POs. ERP simulated",
+      "dependency": "Reviewed and proposed values stay separate from registry",
+      "remaining": "External authority and supplier authentication",
+      "digests": [
+        "dd1021f550b99d5b6021791cca8570fdd97f3f1b28c708ddebd93fa8b4d26d49",
+        "9a5ac76c01fa29c29732031bcde1a9698b1b20876a43bd519739df67ea9e5a45",
+        "4cfd825d78b0d9f5ec2f9343c3dcb955ca8878aaee1c8b62b1bbc0f0458bc8e9"
+      ]
+    },
+    {
+      "id": "shared-edits",
+      "owner": "ClaimsForge",
+      "implementation": [
+        "05_Packages/Access/claims.mjs",
+        "05_Packages/OrderReview/intake.js",
+        "05_Packages/Workflows/OrderIngestionAndVerification/index.ts"
+      ],
+      "proof": [
+        "claims",
+        "private"
+      ],
+      "release": "candidate",
+      "simulation": "Separate browser sessions and training records",
+      "dependency": "Application owns record versions and validation",
+      "remaining": "Separate EDI and document journals",
+      "digests": [
+        "04483d14a9f7a700cf666611bfceab51867acacaa4cb3724e7dcd507e9efebcc",
+        "8b377c64b34555c9f906ed2bd8af77aa0d24765036c6acc3419286e9076b2cfc",
+        "4bb259072d563bf997ba56d34dc7fdde0ff5a5d8ff5802abc639bc76eded3b88"
+      ]
+    },
+    {
+      "id": "access",
+      "owner": "Gateway",
+      "implementation": [
+        "server/start.mjs",
+        "server/services.mjs",
+        "adapters/claims.mjs",
+        "server/auth.mjs",
+        "ui/private.js",
+        "ui/main.jsx",
+        "tools/manage.mjs"
+      ],
+      "proof": [
+        "gateway",
+        "private",
+        "interoperability"
+      ],
+      "release": "candidate",
+      "simulation": "Isolated passkeys and an approved VoiceForge fixture",
+      "dependency": "Adapter binds the provisioned application",
+      "remaining": "Full VoiceForge mobile parity",
+      "digests": [
+        "e3015991faf5f5c8260a4c3e5730d2aed9f4357b5f0cb0c2257bbce0ac4002f2",
+        "46035643b9d6a8e02c9e4cc7a4d160aba11e649dbfb247392e9ca6bc8b20fd3a",
+        "ac036874fca36da27454dc6d3298d685879f4652f968cd2a002b2ebebc9e84d9",
+        "97419a67224aa06f66270d15898ae3c3a6a05adf6f0e528a60c3ca5f86e8bb80",
+        "d4aca1ff890388df728863ee35fd6a47dd4a9a7c62647e2ae288bf908c4f11c8",
+        "c6683dc4757fc986a0953f2a9c6aa07614e1fce2100196e045e9eed6d6148101",
+        "b86881bc99165f6054e6dce0fee9c513321ce2d521e38c30d2bcdc1c03bf4af8"
+      ]
+    },
+    {
+      "id": "public",
+      "owner": "Gateway",
+      "implementation": [
+        "ui/demo.js",
+        "tools/check-demo.mjs",
+        "ui/WorkspaceLink.jsx",
+        "tools/build.mjs"
+      ],
+      "proof": [
+        "sandbox",
+        "gateway",
+        "navigation"
+      ],
+      "release": "candidate",
+      "simulation": "Temporary sandbox roles only, no enterprise calls",
+      "dependency": "Consumes both pinned application packages",
+      "remaining": "Verify live asset digests and behavior after release",
+      "digests": [
+        "681d0dbe5ae926d369cecdb68618727fbb6da10710dc3616ed684077d945e075",
+        "04f7ab21ce13608f180c3b8ab4deaedc629f68a4a35ea4055ab9497ce190bbc0",
+        "6adf3ccc8fb9d9c42bad9d619121d4a204b1d70bbf7204ef6b4a407aed942082",
+        "7ee07c7e4226e85178d4252940196c83743b62b4b8eedd0a8f12be90ab399493"
+      ]
+    },
+    {
+      "id": "governance",
+      "owner": "Ledger",
+      "implementation": [
+        "tools/acceptance.mjs",
+        "skills/eil-functional-integrity/SKILL.md",
+        "intelligence/manifest.json"
+      ],
+      "proof": [
+        "ledger",
+        "discovery"
+      ],
+      "release": "candidate",
+      "simulation": "Protocol fixtures plus separate full browser challenge",
+      "dependency": "Reviewer-owned policy compared to candidate disclosures",
+      "remaining": "Review applicability to other products",
+      "digests": [
+        "a1a0e20020f46c6cbe9337e3b9920e860e10c2df23d3b415585ed59857591e96",
+        "2eadffca2a807d2f24b6a92a3eef2d0372d405c1d9da2287abe4d52d8d5057c2",
+        "0cad90d065bebfd3636e1aec08f14ca0a42291f103246943d48436c7fb3e314a"
+      ]
+    },
+    {
+      "id": "physical-device",
+      "owner": "Gateway",
+      "implementation": [],
+      "proof": [],
+      "release": "open",
+      "simulation": "Emulated viewports only",
+      "dependency": "Operator iPhone",
+      "remaining": "Operator exercise required",
+      "digests": []
+    },
+    {
+      "id": "production-security",
+      "owner": "Gateway",
+      "implementation": [],
+      "proof": [],
+      "release": "open",
+      "simulation": "Test installation",
+      "dependency": "Host and network review",
+      "remaining": "Independent security qualification",
+      "digests": []
+    },
+    {
+      "id": "enterprise-scale",
+      "owner": "ClaimsForge",
+      "implementation": [],
+      "proof": [],
+      "release": "open",
+      "simulation": "Small synthetic workload",
+      "dependency": "Customer operation and ERP",
+      "remaining": "Production load and ERP validation",
+      "digests": []
+    }
+  ],
+  "receipts": {
+    "fixedReader": {
+      "passed": true,
+      "sha256": "3f802efb5ad1c4bb5375086a4a2da90da0981273890d1b80c215d26ae48aeb32",
+      "markers": [
+        "SUBSTITUTED reader",
+        "AssertionError [ERR_ASSERTION]: independent order was not read"
+      ]
+    },
+    "standalone": {
+      "passed": true,
+      "sha256": "219517ee711e5d7726aa4649c4669a4fa0b30467f2deeaef342a247d7dd37bac",
+      "markers": [
+        "PASS standalone raster-only PDF"
+      ]
+    },
+    "private": {
+      "passed": true,
+      "sha256": "6b36188988ee6c5f6cc7258e021a81440fa72badfd8e66aba93a371b69503b97",
+      "markers": [
+        "PASS unauthenticated private landing",
+        "PASS required key before WebAuthn",
+        "PASS two authenticated editors",
+        "PASS private OCR",
+        "PASS different document checks",
+        "PASS rollback",
+        "PASS old key revoked"
+      ]
+    },
+    "sandbox": {
+      "passed": true,
+      "sha256": "c69d85b187a2d8f2da705c56884f05cbeaad11e71190b0592b5c96d8b8d2f5e7",
+      "markers": [
+        "PASS raster PDF pages",
+        "PASS copied wrong contract price held",
+        "PASS independently generated JPEG"
+      ]
+    },
+    "claims": {
+      "passed": true,
+      "sha256": "48d2c5c09c8818d1329d5e351cf4baad057bea246c5c5e2bba945b364adb7413",
+      "markers": [
+        "# fail 0",
+        "Independent price Conflict"
+      ]
+    },
+    "gateway": {
+      "passed": true,
+      "sha256": "d94e4532989c42961b3d7b81086032d8679d5c95dfa26cae7429806a9d864ce1",
+      "markers": [
+        "# fail 0"
+      ]
+    },
+    "interoperability": {
+      "passed": true,
+      "sha256": "6d716ee7ca6a7d5177604040bf5404618665ee327486770f4fb9322fb30d819f",
+      "markers": [
+        "PASS browser executive"
+      ]
+    },
+    "navigation": {
+      "passed": true,
+      "sha256": "64da582ebcc614288eb0e8a5447063b26ae0e3bf56429cdc916dce6922b1fa15",
+      "markers": [
+        "PASS isolated navigation"
+      ]
+    },
+    "ledger": {
+      "passed": true,
+      "sha256": "21ec595ec1453de31e701649563280f64a371ad3b084c6e57c6b3ff0862fb3c8",
+      "markers": [
+        "# fail 0",
+        "check:functional-integrity"
+      ]
+    },
+    "discovery": {
+      "passed": true,
+      "sha256": "6789950a180910a1d54eaed05dc5d2be9f4e1ca7cca613ea359cdd4478bc7ab1",
+      "markers": [
+        "\"id\": \"functional-integrity\""
+      ]
+    }
   },
   "open": [
-    "physical phone",
-    "cold host restart",
-    "production migration",
-    "enterprise security assessment",
-    "cross-version gateway upgrade",
-    "full VoiceForge workflows",
-    "live ERP"
+    "physical-device",
+    "production-security",
+    "enterprise-scale"
+  ],
+  "version": "0.1.0-rc.2",
+  "claims": "0.5.0",
+  "ledger": "1.2.0",
+  "negativeControls": [
+    "copied reader rejected",
+    "misassigned owner rejected",
+    "fixed-output reader rejected"
   ]
 }

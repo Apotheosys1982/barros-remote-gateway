@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { batch, parse, template } from "../shared/orders.js";
-import { intake, ledger } from "../adapters/intake.js";
+import { batch, parse, template } from "@barros/claims-review/orders";
+import { intake, ledger } from "@barros/claims-review/intake";
 const staff = {
   user: "a",
   scopes: ["orders.read", "orders.inspect"],

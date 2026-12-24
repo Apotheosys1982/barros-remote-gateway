@@ -17,3 +17,5 @@ For a new adapter implement the worker interface in [the contract](CONTRACT.md),
 ## Future consumers
 
 A ClaimsForge extension can add separately authorized reconciliation operations. A Lex 4i adapter could expose read-scoped document evidence. An institutional Fieldnote provider could serve authorized catalog revisions, policies and schedules and separately permissioned student records. Preserve standalone mode and public providers. Require explicit offline caching rights, expiry, purge and access review before holding private evidence. No Fieldnote integration was activated. CapabilityForge can inventory [scope.json](docs/scope.json) without acquiring runtime privileges.
+
+Use ClaimsForge 0.5.0 or a verified compatible revision providing 05_Packages/Access/claims.mjs. Earlier pilot sources lack this entry point. Reprovision the worker and private frontend together. DocumentReader and OrderReview must match the locked vendor archives. Keep each journal in the application. The sandbox provides no route to transfer its records.

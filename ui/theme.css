@@ -619,3 +619,25 @@ details {
     font-size: 22px;
   }
 }
+
+.workspace-link {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  margin:0 0 1.1rem; padding:.9rem 1rem;
+  border:1px solid #bed8cd; border-radius:12px; background:#edf6f1;
+}
+.workspace-link p, .workspace-link small { margin:0; font-size:.86rem; line-height:1.45; color:#25483c }
+.workspace-link small { margin-top:.3rem }
+.workspace-link button, .workspace-link a {
+  text-decoration:none; color:var(--pine); font-weight:600; background:white;
+  display:flex; flex:none; align-items:center; justify-content:center; gap:.45em;
+  border:1px solid var(--pine); border-radius:8px; padding:.65em .84em; min-height:44px; font-size:.94rem;
+}
+.workspace-link button:hover,.workspace-link a:hover { background:var(--pine);color:white }
+.workspace-link label { display:block; margin-top:.55rem; font-weight:550; font-size:.9rem }
+.workspace-link input { display:block; width:100%; min-width:0; font-size:16px; margin:.4rem 0; padding:.55em; border:1px solid var(--sub); border-radius:6px }
+@media(max-width:800px){
+ .workspace-link { flex-direction:column-reverse; align-items:stretch; gap:.6rem; padding:.7rem }
+ .workspace-link button,.workspace-link a { font-size:.91rem; padding-inline:.3em }
+}
+
+.login label{display:block;font-size:1rem;margin:1rem 0}.login input{display:block;padding:.7rem;width:100%;min-height:46px;margin-top:.4rem;font-size:16px;border:1px solid var(--line);border-radius:8px}.login button{margin: .7rem 0}

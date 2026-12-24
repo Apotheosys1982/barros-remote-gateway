@@ -14,3 +14,7 @@
 | Power loss and failed upgrades | Flushed writes, atomic rename, independent backups and previous pins | No crash-consistent multi-file database, signed upgrade service or automatic disaster recovery |
 
 The gateway and client do not run arbitrary host commands or accept destinations from documents. Stop pilot use if isolation assumptions change.
+
+## Impersonation and key custody
+
+A convincing call or video can pressure an administrator to reset access. Require verification through an existing independent channel, record the decision and deliver credentials privately. Device compromise, co-located credentials, synchronized vaults, stolen sessions, coerced operators and a compromised host remain risks. A destination digest can be guessed from a known address. It authorizes no operations. Never enter a key into the public site.

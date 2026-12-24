@@ -33,7 +33,7 @@ export async function api(path, data = {}) {
     throw Error(
       {
         400: "Check the action and current record.",
-        403: "Access denied. Check your permissions or pairing invitation.",
+        403: "Access denied. Check your key, invitation or permissions.",
         409: "Record changed. Refresh and review before continuing.",
         429: "Please wait a minute and retry.",
         503: "Application unavailable. Check its status.",
@@ -41,11 +41,21 @@ export async function api(path, data = {}) {
     );
   return r.json();
 }
-export async function login(code) {
-  const { ref, options } = await api("challenge", code ? { code } : {});
-  const response = await (code ? startRegistration : startAuthentication)({
-    optionsJSON: options,
-  });
-  ({ token, until } = await api("verify", { response, ref }));
+export async function login(request) {
+  const registering = !!request.code;
+  const { ref, options } = await api("challenge", request);
+  // A separate user gesture starts the platform ceremony after the server gate.
+  return async () => {
+    const response = await (
+      registering ? startRegistration : startAuthentication
+    )({ optionsJSON: options });
+    const result = await api("verify", { response, ref });
+    const accept = () => {
+      token = result.token;
+      until = result.until;
+    };
+    if (result.issuedKey) return { key: result.issuedKey, accept };
+    accept();
+  };
 }
 export const active = () => !!token && Date.now() < until;

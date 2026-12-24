@@ -1,6 +1,26 @@
+# BLACKBOX · v0.1.0-rc.2 · 24 December 2026
+
+Mac, Node 22.22.3, Chrome virtual authenticators and synthetic data. [Candidate checks](docs/qualification.json) contain implementation digests, test output digests, required markers and open rows. The [release](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.2) carries separate synchronization evidence.
+
+| Requirement | Observed disposition |
+|---|---|
+| Standalone | 48 ClaimsForge checks. Image-only random order and quantity recognized, blank second page flagged, wrong entry held, corrected and approved locally. Static reader substitute failed on unseen input. |
+| Ownership | Matched installed package bytes to owner source and lock integrity. Rejected both wrong owner and copied reader in an isolated tree. No Lex adoption claimed. |
+| Private access | 9 Gateway checks. Missing or incorrect access key refused. Login limited to the bound credential and peer. Verified offline rotation, old key denial, reauthentication, session withdrawal and device retirement with virtual credentials. |
+| Shared records | Two authenticated editors corrected separate EDI records. Racing edits to one target produced one commit. Separate document checks, same-document conflict, attribution, replay and reconnect exercised. Restart and fixture rollback preserved a receipt. |
+| Independent verification | Training registry held a one-cent contract disagreement even when both source and proposed entry agreed. No live ERP, supplier identity check or cross-journal guarantee. |
+| Navigation | Isolated browser with a sandbox order opened the private sign-in build via intercepted destination. Root GET, no referrer, opener, sandbox state or credential transfer. Private host separately denied an unauthenticated view. No physical phone trial. |
+| Governance | Ledger 1.2.0 passed 69 checks. Discovery returned the functional integrity procedure. No new blinded agent trial. |
+
+Run with reviewed local CLAIMS, VOICE and EIL checkouts via npm run qualify. The reviewer controls test/owner-policy.json and verifies the policy covers the release. The runner cannot detect every disguised copy or a malicious rewrite of both policy and tests. Physical acceptance, cold boot, full VoiceForge workflows, external security assessment and enterprise scale remain open.
+
+---
+
+Historical receipt follows. The original machine receipt remains at [rc.1](https://github.com/Apotheosys1982/barros-remote-gateway/blob/v0.1.0-rc.1/docs/qualification.json).
+
 # BLACKBOX · v0.1.0-rc.1 · 24 December 2026
 
-Implementation checkpoint 776718d. Publication adds documentation and receipts. Mac host, Node 22.22.3, Chrome with virtual WebAuthn authenticators. Synthetic records only. [Gateway run](docs/qualification.txt) · [local raster run](docs/scan.txt) · [machine receipt](docs/qualification.json).
+Implementation checkpoint 776718d. Publication adds documentation and receipts. Mac host, Node 22.22.3, Chrome with virtual WebAuthn authenticators. Synthetic records only. [Gateway run](docs/qualification.txt) · [local raster run](docs/scan.txt) · [machine receipt](https://github.com/Apotheosys1982/barros-remote-gateway/blob/v0.1.0-rc.1/docs/qualification.json).
 
 | Test | Observation |
 |---|---|

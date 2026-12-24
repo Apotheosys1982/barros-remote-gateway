@@ -1,6 +1,6 @@
 {
-  "order": "BARROS-GATEWAY-001",
-  "version": "0.1.0-rc.1",
+  "order": "BARROS-GATEWAY-002",
+  "version": "0.1.0-rc.2",
   "inventory": [
     {
       "RequirementId": "BRG-1",
@@ -54,7 +54,7 @@
       "RequirementId": "BRG-4",
       "Section": "Shared records",
       "OriginalInstruction": "Shared records",
-      "AssignedResponsibility": "Remote Gateway",
+      "AssignedResponsibility": "ClaimsForge",
       "ImplementationLocation": [
         "adapters/claims.mjs"
       ],
@@ -102,12 +102,12 @@
       "RequirementId": "BRG-7",
       "Section": "Document recognition",
       "OriginalInstruction": "Document recognition",
-      "AssignedResponsibility": "Remote Gateway",
+      "AssignedResponsibility": "ClaimsForge · DocumentReader",
       "ImplementationLocation": [
-        "ui/read-document.js"
+        "vendor/barros-document-reader-1.0.0.tgz"
       ],
       "ImplementationStatus": "Implemented",
-      "VerificationStatus": "live sandbox",
+      "VerificationStatus": "isolated and sandbox browser checks",
       "EvidencePath": [
         "test/document.mjs",
         "BLACKBOX.md"
@@ -120,7 +120,8 @@
       "OriginalInstruction": "Sandbox separation",
       "AssignedResponsibility": "Remote Gateway",
       "ImplementationLocation": [
-        "ui/demo.js"
+        "ui/demo.js",
+        "ui/WorkspaceLink.jsx"
       ],
       "ImplementationStatus": "Implemented",
       "VerificationStatus": "live and local",
@@ -146,5 +147,6 @@
       ],
       "OutstandingWork": "distinct gateway versions"
     }
-  ]
+  ],
+  "acceptance": "docs/acceptance.json"
 }
