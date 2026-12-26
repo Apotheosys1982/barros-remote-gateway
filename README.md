@@ -1,10 +1,18 @@
 # BARROS Remote Gateway
 
+[![Remote Gateway v0.1.0-rc.5](docs/surface/release.svg)](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.5) · [**Open the live workspace**](https://barros-remote-gateway.netlify.app/) · [Mobile view](docs/surface/mobile.webp) · [Verification](docs/surface/BLACKBOX.json)
+
+Review application availability, then open the document sandbox. Surface controls distinguish the demonstration from private operations.
+
+![Remote Gateway public view](docs/surface/desktop.webp)
+
+Private workspace navigation remains disabled. The sandbox does not grant operational access.
+
 [Private Lex 4i integration](docs/LEX.md) · [Public evidence workstation](https://barros-lex-4i.netlify.app/)
 
 <a href="https://barros-remote-gateway.netlify.app/"><img alt="Start here" src="docs/badges/start.svg"></a> <a href="ARCHITECTURE.md"><img alt="Read architecture" src="docs/badges/design.svg"></a> <a href="RECOVERY.md"><img alt="Verify recovery" src="docs/badges/restore.svg"></a>
 
-[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.4](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.4) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
+[**Open the document sandbox**](https://barros-remote-gateway.netlify.app/) · [Release v0.1.0-rc.5](https://github.com/Apotheosys1982/barros-remote-gateway/releases/tag/v0.1.0-rc.5) · [Changes](CHANGELOG.md) · [Verification](BLACKBOX.md)
 
 One customer-controlled computer can serve applications to multiple authorized people. Each person has their own session. The application service commits shared records, validates changes and rejects stale writes.
 

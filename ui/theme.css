@@ -644,3 +644,92 @@ details {
 
 .workspace-link button:disabled,.workspace-link button:disabled:hover {background:#eceeed;border:1px solid #c2c7c5;color:#555b59;opacity:1;cursor:not-allowed;box-shadow:none;transform:none;user-select:none;flex-wrap:wrap}
 .workspace-link button:disabled small{color:inherit;flex-basis:100%;font-size:.75rem;line-height:1.2;margin:0}
+
+/* BARROS Surface v0.1.0 · namespaced tokens and workspace controls */
+:root {
+  color-scheme: light;
+  --sf-forest: #0b513b;
+  --sf-pine: #172d25;
+  --sf-mint: #cde9db;
+  --sf-canvas: #f5f7f4;
+  --sf-ink: #10291f;
+  --sf-accent: var(--sf-forest);
+  --sf-muted: #506259;
+  --sf-paper: #fff;
+  --sf-solid: #075739;
+  --sf-on-solid: #fff;
+  --sf-soft: #def4e9;
+  --sf-line: #d3e0d8;
+  --sf-review: #c48b32;
+  --sf-attention: #704603;
+  --sf-warn-bg: #fff0c9;
+  --sf-alt: #4e3983;
+  --sf-alt-bg: #ede8fb;
+  --sf-focus: #007856;
+  --sf-gap: clamp(16px, 1.55vw, 26px);
+  --sf-pad: clamp(20px, 3vw, 54px);
+  --sf-r: 14px;
+  --sf-control: 8px;
+  --sf-nav: 232px;
+  --sf-bar: 76px;
+  --sf-body: Inter, system-ui, sans-serif;
+}
+:root:has(.sf-mode:checked) {
+  color-scheme: dark;
+  --sf-paper: #101614;
+  --sf-canvas: #1b2420;
+  --sf-ink: #f1f8f4;
+  --sf-muted: #b6c7be;
+  --sf-pine: var(--sf-ink);
+  --sf-accent: #79ddb1;
+  --sf-soft: #1d4033;
+  --sf-line: #364b42;
+  --sf-solid: #79ddb1;
+  --sf-on-solid: #102e23;
+  --sf-review: #edbe67;
+  --sf-attention: var(--sf-review);
+  --sf-warn-bg: #44341d;
+  --sf-alt: #d9ccff;
+  --sf-alt-bg: #383052;
+  --sf-focus: var(--sf-accent);
+}
+:focus-visible {
+  outline: 3px solid var(--sf-focus);
+  outline-offset: 3px;
+}
+
+:root{--brs-version:surface-010}
+input.sf-mode{
+ appearance:none;display:inline-grid;place-content:center;cursor:pointer;flex:0 0 36px;
+ width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin:0;
+ border-radius:var(--sf-control);border:1px solid var(--sf-line);background:var(--sf-paper);
+ color:var(--sf-accent);touch-action:manipulation;
+}
+.sf-mode:before{content:"";width:15px;height:15px;border:2px solid currentColor;
+ border-radius:50%;background:linear-gradient(90deg,currentColor 50%, transparent 50%)}
+.sf-mode:hover{box-shadow:0 0 0 2px var(--sf-accent)}
+:where(input,button,[href],select,textarea,summary):focus-visible{outline:3px solid var(--sf-focus);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.sf-mode,nav button,header button{transition:none}}
+:root{--pine:var(--sf-accent);--ink:var(--sf-ink);--mint:var(--sf-soft);--line:var(--sf-line);--sub:var(--sf-muted);--serif:Inter,system-ui,sans-serif;background:var(--sf-canvas);color:var(--sf-ink);font-size:clamp(15px,1.08vw,18px)}
+.shell aside,header,.panel,.login,.login .brand,dialog,select,input{background:var(--sf-paper);color:var(--ink);border-color:var(--line)}
+.shell aside{border-right:1px solid var(--line)}
+.brand{letter-spacing:-.05em;font-size:clamp(18px,1.48vw,25px);font-weight:720;gap:10px}
+.brand svg{color:var(--pine);width:33px;height:33px}
+.brand small,.identity small{color:var(--sub)}
+.identity{font-size:15px;border-color:var(--line)}
+.identity b{background:var(--mint);color:var(--pine)}
+nav button{color:var(--ink);font:560 15px/1.45 var(--serif);border-radius:var(--sf-control);min-height:44px}
+nav button[aria-current],nav button:hover{background:var(--mint);color:var(--pine);font-weight:680}
+header{padding:8px 12px;border-bottom:1px solid var(--line)}
+header .sf-mode{margin-right:6px}
+h1{font-size:clamp(30px,2.75vw,48px);letter-spacing:-.05em;font-weight:720}
+h2{font-size:clamp(21px,1.65vw,30px);font-weight:670}
+.panel,.hero,.flag,.metrics{border-radius:var(--sf-r)}
+.panel{border-color:var(--line)}
+.hero{margin:22px 0 15px;padding:clamp(15px,1.8vw,30px);background:var(--sf-soft)}
+.hero p{margin:9px 0 0;color:var(--sf-muted);font-size:15px}
+.hero .primary,.primary{background:var(--sf-solid);color:var(--sf-on-solid);border-color:transparent;border-radius:var(--sf-control)}
+.metrics strong,.metrics svg,.metrics button{color:var(--pine)}
+.metrics button:hover,.panel button:not(.primary):hover{background:var(--mint);color:var(--ink)}
+.shell .flag{background:var(--sf-paper);color:var(--sf-muted)}
+@media(max-width:760px){.hero{margin-block:14px;padding:15px}.hero h1{font-size:27px}.hero p{font-size:13px}header{gap:5px;padding-inline:0}header select{min-width:0}header .sf-mode{margin:0}.hero button{font-size:14px}.shell aside{background:var(--sf-paper)}}

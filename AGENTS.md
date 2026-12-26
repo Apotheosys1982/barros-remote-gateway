@@ -1,3 +1,7 @@
+## Surface edition · v0.1.0-rc.5
+
+Read [BARROS Surface v0.1.0](https://github.com/Apotheosys1982/barros-surface/tree/v0.1.0) and its adoption guide before changing shared styles. Keep the product workflow and access boundaries. Check keyboard theme switching, layout at 320 through 1440 pixels, production links, screenshots and [behavior](docs/surface/BLACKBOX.json) after updates. Private workspace navigation remains disabled. The sandbox does not grant operational access. BRS-SURFACE-ROLLOUT-002 covers this edition only. Earlier instructions retain their historical scope.
+
 # Maintenance instructions
 
 Preserve both build boundaries. Public visitors get a clearly labeled sandbox with local document processing and simulated transactions. Private users get credential checks, real server grants and shared authoritative application records. Never copy an installation home, project data, real documents, authentication state or confidential conversations into a build, receipt or commit.

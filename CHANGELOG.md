@@ -1,3 +1,9 @@
+## What’s new in Remote Gateway v0.1.0-rc.5
+
+Review application availability, then open the document sandbox. Surface controls distinguish the demonstration from private operations.
+
+Private workspace navigation remains disabled. The sandbox does not grant operational access.
+
 # What’s new in BARROS Remote Gateway v0.1.0-rc.2
 
 ## v0.1.0-rc.4

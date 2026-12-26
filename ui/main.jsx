@@ -369,6 +369,7 @@ function App() {
           <span>/</span>
           <span>{current}</span>
           <div className="spacer" />
+          <input type="checkbox" role="switch" class="sf-mode" title="Toggle color theme" aria-label="Alternate color theme" />
           {DEMO ? (
             <select
               aria-label="Demo role"

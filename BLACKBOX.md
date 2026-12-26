@@ -1,3 +1,9 @@
+## Remote Gateway v0.1.0-rc.5 · Surface verification
+
+[Open the verification record](docs/surface/BLACKBOX.json). Automated regressions, virtual authentication checks, demonstration and document workflow checks. Private workspace navigation remains disabled. The sandbox does not grant operational access.
+
+The earlier records below retain their original scope.
+
 # BLACKBOX · v0.1.0-rc.2 · 24 December 2026
 
 ## v0.1.0-rc.4

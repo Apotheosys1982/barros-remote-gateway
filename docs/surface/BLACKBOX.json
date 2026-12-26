@@ -1,0 +1,38 @@
+{
+  "work": "BRS-SURFACE-ROLLOUT-002",
+  "product": "Remote Gateway",
+  "version": "v0.1.0-rc.5",
+  "upstream": "58fcf9dcdbf47ba0c52ff44958ad9f081f0d1acb",
+  "surface": "cded9061060dd1646ea1ddb68174a91eb2a36584",
+  "url": "https://barros-remote-gateway.netlify.app/",
+  "netlify": "6b304525b1bc0f983defb9b5",
+  "verifiedFiles": 17,
+  "method": "Fresh Chrome contexts, service workers blocked, original Netlify production paths and byte inventory compared by file SHA-1. Screenshot digests use SHA-256.",
+  "publicChecks": {
+    "desktop": {
+      "actions": [
+        "theme keyboard toggle and return",
+        "disabled private navigation and sandbox access"
+      ],
+      "widthChecks": 8,
+      "chrome": "159.0.8154.113",
+      "screenshot": "2c06e93fb95cd773621abf197c0647b895d5f7c9bd2d1e4c073b61f4a28ea279"
+    },
+    "mobile": {
+      "actions": [
+        "theme keyboard toggle and return",
+        "disabled private navigation and sandbox access"
+      ],
+      "widthChecks": 8,
+      "chrome": "159.0.8154.113",
+      "screenshot": "e3a5d6fff1c8603ee7f0f220aecbd007ce0be7e99fc18c7b67815e89938da5da"
+    }
+  },
+  "local": "Automated regressions, virtual authentication checks, demonstration and document workflow checks.",
+  "boundaries": "Private workspace navigation remains disabled. The sandbox does not grant operational access.",
+  "notExercised": [
+    "Physical iPhone",
+    "Existing device cache migration",
+    "Screen reader"
+  ]
+}

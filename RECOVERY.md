@@ -1,3 +1,7 @@
+## Recover the Surface edition v0.1.0-rc.5
+
+Check out tag `v0.1.0-rc.5` in a separate clone of [the repository](https://github.com/Apotheosys1982/barros-remote-gateway). Compare the tracked file hashes with the release inventory before following the installation guide. The release delta bundle needs public parent `58fcf9dcdbf47ba0c52ff44958ad9f081f0d1acb`. Verify with `git bundle verify` inside a clone containing the parent. Keep previous releases and personal state separate. Private workspace navigation remains disabled. The sandbox does not grant operational access.
+
 # Verify, upgrade and recover
 
 ## Source reconstruction
