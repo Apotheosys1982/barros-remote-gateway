@@ -1,0 +1,30 @@
+{
+  "name": "BARROS Remote Gateway",
+  "short_name": "Gateway",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0B513B",
+  "background_color": "#F5F7F4",
+  "icons": [
+    {
+      "src": "https://barros-remote-gateway.netlify.app/barros-192-6e47cbdc1e.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://barros-remote-gateway.netlify.app/barros-512-2875dd8a1c.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://barros-remote-gateway.netlify.app/barros-512-2875dd8a1c.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

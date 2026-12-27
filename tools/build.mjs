@@ -146,3 +146,5 @@ for (const demo of [false, true]) {
 `,
   );
 }
+import presentPublicIdentity from "../presentation/install.mjs";
+presentPublicIdentity("demo");

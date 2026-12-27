@@ -57,3 +57,9 @@ Open the local address in the private pairing file described in [Installation](I
 [Administration](ADMINISTRATION.md) · [Application integration](APPLICATION-INTEGRATION.md) · [Contract](CONTRACT.md) · [Threat model](THREAT-MODEL.md) · [Security](SECURITY.md) · [Ledger](LEDGER.md) · [Third parties](NOTICE.md) · [License](LICENSE)
 
 Release candidate for evaluation. Physical phone acceptance, full VoiceForge migration, cold boot and production security review remain open.
+
+## Public presentation
+
+[Open Remote Gateway](https://barros-remote-gateway.netlify.app/) · [Install identity and release notes](presentation/RELEASE.md)
+
+[![Public preview for Remote Gateway](presentation/files/barros-card-2845e471f4.jpg)](https://barros-remote-gateway.netlify.app/)
